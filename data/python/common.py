@@ -136,3 +136,61 @@ def beijing_now():
     """北京时间（固定 UTC+8，无夏令时；不依赖 pytz）"""
     tz = datetime.timezone(datetime.timedelta(hours=8))
     return datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+
+
+# ==========================================
+# 自愈判定口径（merge / filter-dns / check-quality 共用一套）
+# ==========================================
+def read_local_allow():
+    """本地白名单（data/mod/whitelist.txt）里的 DNS 纯域名集合。"""
+    out = set()
+    path = os.path.join(MOD_DIR, "whitelist.txt")
+    if not os.path.exists(path):
+        return out
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for raw in f:
+            d = allow_domain(raw.strip())
+            if d:
+                out.add(d)
+    return out
+
+
+def read_baseline():
+    """已知且暂不处置的本地白名单父子域冲突（allow-conflicts.baseline）。"""
+    out = set()
+    path = os.path.join(MOD_DIR, "allow-conflicts.baseline")
+    if not os.path.exists(path):
+        return out
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for raw in f:
+            s = raw.split("!")[0].strip()
+            if s:
+                out.add(s.split()[0].lower())
+    return out
+
+
+def find_shadowed_parents(local_allow, blocked_domains, local_block, baseline=None):
+    """找出被黑名单父域架空的白名单子域 → {白名单域: 架空它的父域}。
+
+    单文件格式（dnsmasq/qx/surge/mihomo）无法表达「拦父域、放行子域」，
+    @@||a.b.com^ 若父域 b.com 被整域拦，这条放行等于没写。
+
+    口径与 check-quality 第 6 关完全一致：
+      · 只看严格父域（range(1, len-1)，不含自身、不含 TLD）；
+      · 父域在本地拦截表里 → 视为本地有意拦截，不算冲突；
+      · baseline 里的人工已裁定「暂不处置」项跳过——自动修复不改变既有口径。
+    """
+    baseline = baseline or set()
+    out = {}
+    for d in sorted(local_allow):
+        if d in baseline:
+            continue
+        parts = d.lower().split(".")
+        for i in range(1, len(parts) - 1):
+            parent = ".".join(parts[i:])
+            if parent in local_block:
+                break  # 本地明确要拦这个父域，视为有意，与 check-quality 一致
+            if parent in blocked_domains:
+                out[d] = parent
+                break
+    return out

@@ -19,7 +19,7 @@ FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 
 from common import (  # noqa: E402
     valid_domain, block_domain, allow_domain, hosts_target,
-    is_junk_hosts_line, is_allowed,
+    is_junk_hosts_line, is_allowed, find_shadowed_parents,
 )
 from fetch import mirror_urls, split_raw_path  # noqa: E402
 
@@ -80,6 +80,48 @@ class TestAllowSemantics(unittest.TestCase):
     def test_exact_only(self):
         self.assertTrue(is_allowed("ads.example.com", {"ads.example.com"}))
         self.assertFalse(is_allowed("x.ads.example.com", {"other.com"}))
+
+
+class TestAutoHeal(unittest.TestCase):
+    """自愈判定口径：merge / filter-dns / check-quality 共用同一套逻辑。
+
+    钉住三件事：父域架空能被识别、本地明确拦的父域不误判、
+    baseline 里人工裁定暂不处置的项不被自动修复——任一改错都会
+    导致闸门天天熔断或静默放行功能域。
+    """
+
+    def test_shadowed_parent_detected(self):
+        allow = {"ws-p2p.pull.yximgs.com"}
+        blocked = {"pull.yximgs.com", "other.com"}
+        self.assertEqual(
+            find_shadowed_parents(allow, blocked, set(), set()),
+            {"ws-p2p.pull.yximgs.com": "pull.yximgs.com"})
+
+    def test_local_block_parent_exempt(self):
+        # 本地明确要拦这个父域 → 视为有意，不算冲突（与 check-quality 一致）
+        allow = {"ws-p2p.pull.yximgs.com"}
+        blocked = {"pull.yximgs.com"}
+        self.assertEqual(
+            find_shadowed_parents(allow, blocked, {"pull.yximgs.com"}, set()), {})
+
+    def test_baseline_skipped(self):
+        allow = {"ws-p2p.pull.yximgs.com"}
+        blocked = {"pull.yximgs.com"}
+        self.assertEqual(
+            find_shadowed_parents(allow, blocked, set(), {"ws-p2p.pull.yximgs.com"}), {})
+
+    def test_no_parent_in_blocklist(self):
+        # 父域没被拦 → 无冲突；自身被拦不算「架空」（只看严格父域）
+        self.assertEqual(
+            find_shadowed_parents({"ads.example.com"}, {"ads.example.com"}, set(), set()), {})
+
+    def test_closest_parent_wins(self):
+        # 多级父域都被拦时取最近的一级（与 check-quality 口径一致）
+        allow = {"a.b.example.com"}
+        blocked = {"b.example.com", "example.com"}
+        self.assertEqual(
+            find_shadowed_parents(allow, blocked, set(), set()),
+            {"a.b.example.com": "b.example.com"})
 
 
 class TestMirrorUrls(unittest.TestCase):

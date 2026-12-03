@@ -20,6 +20,7 @@
 域名会复活（上游换 CDN 重新启用），旧清单可能删掉已经能用的规则。
 """
 import datetime
+import json
 import os
 import re
 import sys
@@ -27,7 +28,7 @@ from collections import Counter
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
-from common import RULES_DIR, MOD_DIR, block_domain, allow_domain
+from common import RULES_DIR, MOD_DIR, TMP_DIR, block_domain, allow_domain
 from formats import BY_NAME
 
 DNS_FLOOR = 50000
@@ -39,6 +40,7 @@ COLLAPSE_EXEMPT = {"hosts.txt"}
 RAW_FILES = ["adblock.txt", "allow.txt"]
 
 errors = []
+auto_heal_notes = []  # 🩹 自动修复记录：报告但不妨碍发布
 
 # 本地自定义拦截域：父子域检查豁免（与 filter-dns.py 同口径）
 local_block = set()
@@ -216,14 +218,16 @@ if os.path.exists(baseline_path):
 local_conflicts = {d: p for d in local_allow if (p := parent_in_blacklist(d))}
 new_conflicts = {d: p for d, p in local_conflicts.items() if d not in baseline}
 if new_conflicts:
+    # 🩹 正常路径下这里应为空：filter-dns.py 已在产物生成阶段用同口径
+    # 自动拆掉架空父域（记录见 data/tmp/heal-split.json），父子域闸门自然通过。
+    # 仍能走到这里 = 自愈没生效（如 filter-dns 被跳过、产物是旧的），是真异常 → 熔断。
     sample = [f"{d} ⊂ {p}" for d, p in list(new_conflicts.items())[:3]]
     errors.append(
-        f"whitelist.txt: {len(new_conflicts)} 条本地白名单被父域拦截架空，如 {sample}"
-        f" —— 子域放行在单文件格式（dnsmasq/qx/surge/mihomo）里不生效，"
-        f"处置三选一：父域下子域几乎全为广告时拆父域（登记到 "
-        f"data/mod/split-parents.txt，filter-dns.py 会以子域替代整域）；"
-        f"整域放行（改 whitelist.txt）；确认接受架空则登记到 "
-        f"data/mod/allow-conflicts.baseline")
+        f"whitelist.txt: {len(new_conflicts)} 条本地白名单被父域拦截架空（自愈未生效），如 {sample}"
+        f" —— 单文件格式（dnsmasq/qx/surge/mihomo）里子域放行会失效。"
+        f"正常由 filter-dns.py 自动拆父域；若它未运行或产物过期请重跑管线。"
+        f"如需人工处置：整域放行改 whitelist.txt；"
+        f"确认接受架空登记 data/mod/allow-conflicts.baseline")
 
 stale_baseline = [d for d in baseline if d in local_allow and d not in local_conflicts]
 upstream_conflict_n = sum(1 for d in upstream_allow if parent_in_blacklist(d))
@@ -264,7 +268,9 @@ for d, exact_ok in critical:
     parts = d.split(".")
     for i in range(1, len(parts) - 1):
         parent = ".".join(parts[i:])
-        if parent in suffix_union or parent in hosts_exact:
+        # hosts.txt 是精确匹配：父域被 hosts 拦不会连带子域，不能算「关键域被拦」。
+        # 只有后缀匹配产物（dns/qx/surge/mihomo/dnsmasq...）的父域才会连带子域。
+        if parent in suffix_union:
             hits.append(f"父域 {parent} 被拦（后缀匹配连带）")
             break
     if hits:
@@ -306,8 +312,26 @@ if dead_n:
                         if line.strip() and not line.startswith(("!", "#"))}
     dead_local = sorted(d for d in local_block if d in dead_domains)
     if dead_local:
-        errors.append(f"adblock.txt: {len(dead_local)} 条本地规则指向 dead.txt 里的"
-                      f"已死域名（本地规则豁免死规则过滤，只能人工删）：{dead_local[:6]}")
+        # 🩹 正常路径：merge.py 已在产物生成阶段自动剔除这些本地死规则
+        # （源文件保留、域名复活后自动恢复）。从 merge-stats.json 读回剔除记录：
+        #   · 若全部命中记录 → 报告，不熔断；
+        #   · 若有域名未出现在记录里 → 自愈没生效（merge 被跳过/产物过期）→ 熔断。
+        healed = set()
+        _stats_path = os.path.join(TMP_DIR, "merge-stats.json")
+        if os.path.exists(_stats_path):
+            try:
+                with open(_stats_path, "r", encoding="utf-8") as _sf:
+                    healed = set(json.load(_sf).get("dead_local_removed", []))
+            except (OSError, ValueError):
+                pass
+        unhealed = sorted(set(dead_local) - healed)
+        if unhealed:
+            errors.append(f"adblock.txt: {len(unhealed)} 条本地规则指向已死域名，"
+                          f"但 merge.py 未剔除（自愈未生效，请重跑管线）：{unhealed[:6]}")
+        else:
+            auto_heal_notes.append(
+                f"本地死规则 {len(dead_local)} 条已由 merge.py 从产物自动剔除"
+                f"（源文件保留，域名复活后自动恢复）：{dead_local[:6]}")
 
 # ---- 结果 ----
 if errors:
@@ -320,6 +344,24 @@ print(f"✅ 质量自检通过：全部文件 0 重复、0 脏语法，dns.txt {
       f"（hosts.txt 因需覆盖子域，父子域冗余检查豁免）")
 print(f"ℹ️ 本地白名单父子域冲突：{len(local_conflicts)} 条已登记基线"
       f"（data/mod/allow-conflicts.baseline），本轮新增 {len(new_conflicts)} 条")
+# 🩹 运行时自动拆父域记录（filter-dns.py 写 data/tmp/heal-split.json）
+_split_heal_path = os.path.join(TMP_DIR, "heal-split.json")
+if os.path.exists(_split_heal_path):
+    try:
+        with open(_split_heal_path, "r", encoding="utf-8") as _hf:
+            _recs = json.load(_hf).get("records", [])
+        if _recs:
+            _parents = sorted(set(r["parent"] for r in _recs))
+            auto_heal_notes.append(
+                f"父域架空自动拆 {len(_parents)} 个（运行时、源文件未改，"
+                f"上游撤销后自动恢复）：{_parents[:6]}")
+    except (OSError, ValueError):
+        pass
+
+if auto_heal_notes:
+    print("🩹 本轮自动修复（已生效，无需人工介入）：")
+    for _note in auto_heal_notes:
+        print(f"   · {_note}")
 print(f"ℹ️ 上游白名单另有 {upstream_conflict_n} 条被父域架空"
       f"（分析/统计域为主，随上游每日漂移，仅统计不拦发布）")
 print(f"ℹ️ 关键功能域 {len(critical)} 个：0 个被整域拦截（data/mod/critical-domains.txt）")

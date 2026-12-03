@@ -216,6 +216,9 @@ jobs:
             echo "上游源：$(grep -m1 '上游源状态' README.md 2>/dev/null | sed 's/.*\*\*：//')"
             echo "版本标签：${TAG_NAME:-本次无变化，未打标签}"
           } >> "$GITHUB_STEP_SUMMARY"
+          # 🩹 自愈记录：让「死域剔除 / 父域自动拆」这类无人值守处置在 Job 首页可见，
+          #    而不是静默发生、出事才发现。数据源与 Quality Check 同源（data/tmp 的结构化记录）。
+          python ./data/python/heal_summary.py >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
       # ==============================================
       # 🚨 失败通知：定时任务挂了只在 Actions 页面可见，

@@ -270,6 +270,11 @@ for file in ad_files:
 # 这里通常已被上面去重吸收；只有本地分区带来新规则时才写分区头，
 # 避免在 adblock.txt 末尾留下没有规则的空分区。
 local_rule_lines = set()  # 本地自定义规则：豁免白名单过滤（用户明确意图）
+# 🩹 自愈记录：本地规则里命中 dead.txt 的域名。过去这里豁免死域过滤，
+# 靠 check-quality 第 8 关熔断逼人工删源文件——域名一多就反复中断日更。
+# 现在改为产物层自动剔除：源文件一个字不动，域名复活后 probe-dead.py
+# 会把它移出 dead.txt，规则下轮自动恢复，比人工删更安全可逆。
+dead_local_removed = []
 if os.path.exists(local_black_path):
     print("✅ 已加载本地黑名单：data/mod/adblock.txt")
     local_new = []
@@ -282,6 +287,14 @@ if os.path.exists(local_black_path):
             if is_bad_rule(line):
                 bad_skipped += 1
                 continue
+            # 🩹 本地规则也过死规则清单（与上游同口径）：已 NXDOMAIN 的域拦了也没意义。
+            # dead_set 若因 35% 安全阀被清空，这里不生效，check-quality 会兜底报错。
+            if dead_set:
+                _dd = block_domain(line) or hosts_target(line)
+                if _dd and _dd in dead_set:
+                    dead_local_removed.append(_dd)
+                    dead_skipped += 1
+                    continue
             local_rule_lines.add(line)
             key = line.lower()
             if key not in black_set:
@@ -500,6 +513,13 @@ try:
             "blocked_by_white": blocked_by_white,
             "excluded_block": excluded_block,
             "kept_block_rules": kept_block_rules,
+            "dead_local_removed": sorted(set(dead_local_removed)),
         }, _sf, ensure_ascii=False, indent=1)
 except OSError as _e:
     print(f"⚠️ 合并统计写入失败（不影响产物）：{_e}")
+
+# 🩹 自愈记录落盘：仅供 check-quality 报告与 CI 摘要读取，不进产物、不触发 push。
+if dead_local_removed:
+    print(f"🩹 本地死规则自愈：从产物自动剔除 {len(dead_local_removed)} 条本地规则"
+          f"（源文件 data/mod/adblock.txt 保留，域名复活后自动恢复）："
+          f"{sorted(set(dead_local_removed))[:8]}")

@@ -17,7 +17,9 @@ from collections import OrderedDict
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
-from common import RULES_DIR, MOD_DIR, block_domain, hosts_target, build_allow_domains, is_allowed, beijing_now
+from common import (RULES_DIR, MOD_DIR, TMP_DIR, block_domain, hosts_target,
+                    build_allow_domains, is_allowed, beijing_now,
+                    read_local_allow, read_baseline, find_shadowed_parents)
 
 os.makedirs(RULES_DIR, exist_ok=True)
 
@@ -145,6 +147,31 @@ kept_all = set()
 for doms in filtered_sections.values():
     kept_all.update(doms)
 
+# ==========================================
+# 🩹 自愈：白名单子域被父域架空 → 运行时自动拆父域
+# 过去上游某天新下发一个父域整域拦（如 pull.yximgs.com），就会架空本地
+# 白名单点名放行的功能子域，check-quality 第 6 关熔断、中断日更等人处理。
+# 现在在产物生成阶段用同一套口径检测并即时拆父域：产物中不输出父域、
+# 保留其全部子域（白名单子域已在第二遍剔除），单文件格式放行恢复生效。
+#
+# 关键：只改内存里的 split_parents，不写 data/mod/split-parents.txt ——
+# 上游撤掉该父域规则后自动拆失效、整域拦截自动恢复，无需人工回滚。
+# baseline 里人工裁定「暂不处置」的冲突跳过，不改变既有口径。
+# local_block 里本地明确要拦的父域跳过（视为有意，与 check-quality 一致）。
+# ==========================================
+_shadowed = find_shadowed_parents(
+    read_local_allow(), kept_all, local_block, read_baseline())
+auto_split_records = []
+for _victim, _parent in sorted(_shadowed.items()):
+    if _parent not in split_parents:
+        split_parents.add(_parent)
+        auto_split_records.append({"parent": _parent, "victim": _victim})
+if auto_split_records:
+    print(f"🩹 白名单父域架空自愈：运行时自动拆 {len(set(r['parent'] for r in auto_split_records))} 个父域"
+          f"（不写源文件，上游撤销后自动恢复）：")
+    for _r in auto_split_records[:10]:
+        print(f"     {_r['victim']} ← 父域 {_r['parent']} 已从产物剔除")
+
 # 折叠前的完整域名集（已白名单过滤 + 跨来源去重）留给 hosts.py：
 # hosts 只能精确匹配，若跟着 dns.txt 一起折叠，被折叠掉的子域就永远拦不到了。
 # 写 data/tmp 而非 data/rules，避免多一份对外发布的产物。
@@ -225,3 +252,15 @@ print(f"✅ DNS 规则提取完成！已生成 → {output_path}")
 print(f"📊 最终保留 {kept_final} 条（{len(per_source_kept)} 个来源）| 白名单放行 {by_white} 条 | 跨来源重复 {dup} 条 | 父子域冗余剔除 {collapsed} 条 | 拆父域移除 {split_out} 条 | 非法/跳过 {invalid} 条")
 for name, n in per_source_kept.items():
     print(f"   · {n:>7} 条  {name}")
+
+# 🩹 自愈记录落盘：check-quality 用它在闸门里「报告」而非熔断，CI 摘要展示。
+# merge.py 先写 heal-dead.json（本地死域），这里续写 heal-split.json（自动拆父域）。
+# 两个文件都在 data/tmp（已被 gitignore），不进产物、不触发 push 循环。
+if auto_split_records:
+    try:
+        os.makedirs(TMP_DIR, exist_ok=True)
+        with open(os.path.join(TMP_DIR, "heal-split.json"), "w", encoding="utf-8") as _hf:
+            json.dump({"generated": beijing_now(), "records": auto_split_records},
+                      _hf, ensure_ascii=False, indent=1)
+    except OSError as _e:
+        print(f"⚠️ 自愈记录写入失败（不影响产物）：{_e}")
