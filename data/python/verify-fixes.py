@@ -11,6 +11,7 @@
   · 本脚本对解析失败行计数——读不懂的行不再被静默丢掉。
 """
 import os
+import socket
 import sys
 from pathlib import Path
 
@@ -37,6 +38,34 @@ if _dead_file.exists():
 def in_dead(dom):
     parts = dom.lower().split(".")
     return any(".".join(parts[i:]) in DEAD for i in range(len(parts)))
+
+
+def _rcode(name, server, timeout=3):
+    """最小 UDP DNS A 查询，返回 RCODE；超时/异常返回 None。"""
+    qname = b"".join(bytes([len(p)]) + p.encode() for p in name.split(".")) + b"\x00"
+    pkt = b"\xab\xcd\x01\x00\x00\x01" + b"\x00" * 6 + qname + b"\x00\x01\x00\x01"
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.settimeout(timeout)
+    try:
+        s.sendto(pkt, (server, 53))
+        data, _ = s.recvfrom(512)
+        return data[3] & 0x0F
+    except Exception:
+        return None
+    finally:
+        s.close()
+
+
+def is_nxdom(dom):
+    """与 probe-dead.py 同口径：两台 DNS 均返回 RCODE=3 才判死。
+
+    dead.txt 由每周探测全量重写，只收录「探测时仍在拦截清单里」的域。
+    用例域可能在两次探测之间被上游主动清理（ad.360.cn 即此类），
+    此时它既不在 dead.txt、也不在任何产物里，静态清单无法覆盖。
+    任一查询失败一律返回 False——宁可保留告警，也不掩盖真实漏拦。
+    """
+    return _rcode(dom, "223.5.5.5") == 3 and _rcode(dom, "119.29.29.29") == 3
+
 
 # 白名单产物（smartdns-whitelist.conf）语义相反，不参与一致性比对
 BLOCK_FORMATS = [f for f in FORMATS if f.source != "allow"]
@@ -230,7 +259,7 @@ fails = 0
 skipped_dead = []
 for dom, exp, note in CASES:
     if exp and in_dead(dom):
-        skipped_dead.append((dom, note))
+        skipped_dead.append((dom, note, "dead.txt"))
         continue
     suffix_res = []
     for f in SUFFIX_FILES:
@@ -249,6 +278,14 @@ for dom, exp, note in CASES:
     consistent = len(set(suffix_res)) == 1
     good = consistent and (suffix_res[0] == "拦") == exp
     if not good:
+        # 用例域已死但尚未进入 dead.txt：仅当「期望拦、所有格式一致放行、
+        # 双 DNS 确认 NXDOMAIN」三条件同时成立，才按计划内退役跳过。
+        # 任一格式仍在拦 → 真实不一致；DNS 超时 → 无法确认；均保持失败。
+        if (exp and consistent and suffix_res[0] == "放"
+                and all(r.startswith("放") for r in res) and is_nxdom(dom)):
+            skipped_dead.append((dom, note, "现场双 DNS"))
+            print(f"{dom:36s} {'拦':5s} {'/'.join(res):46s} ☠ 域名已死，按计划跳过")
+            continue
         fails += 1
     print(f"{dom:36s} {'拦' if exp else '放':5s} {'/'.join(res):46s} "
           f"{'✓ ' + note if good else '✗ 不一致/不符 ' + note}")
@@ -258,9 +295,9 @@ print(f"产物 {len(FILES)} 个（后缀 {len(SUFFIX_FILES)} + 精确 {len(EXACT
       f"用例 {len(CASES)} 个，失败 {fails} 个，"
       f"死规则跳过 {len(skipped_dead)} 个，无法解析行 {sum(bads.values())} 行")
 if skipped_dead:
-    print(f"☠️ 以下用例期望「拦」，但域名已判死（data/mod/dead.txt），规则按计划清理：")
-    for dom, note in skipped_dead:
-        print(f"   {dom:36s} {note}")
+    print("☠️ 以下用例期望「拦」，但域名已判死，规则按计划清理：")
+    for dom, note, how in skipped_dead:
+        print(f"   {dom:36s} [{how}] {note}")
 print("† = hosts 为精确匹配格式，只覆盖上游明确列出的域名（未列出的子域拦不到）")
 if bads:
     print("❌ 有产物存在无法解析的行：reader 与产物语法已不一致，判定结果不可信")
