@@ -3,17 +3,17 @@
 ! 📌 规则名称：天影规则聚合 · DNS 拦截规则
 ! 📝 规则说明：DNS级广告域名屏蔽，支持AdGuard Home / OpenWrt
 ! 🌐 项目地址：https://github.com/xiaolei7172/ADS
-! ⏰ 更新时间：2026-12-03 09:23:50（北京时间）
-! 📊 有效规则：249119 条
+! ⏰ 更新时间：2026-12-03 11:03:54（北京时间）
+! 📊 有效规则：249148 条
 ! 🔄 更新频率：每日自动更新（北京时间 08:00）
 ! ======================================================================
 ! Title: 📌 天影规则聚合 · DNS 拦截规则 📌
-! Description: ⏰ 更新时间 2026-12-03 09:23:50 | ✅ 有效规则 249119 条
+! Description: ⏰ 更新时间 2026-12-03 11:03:54 | ✅ 有效规则 249148 条
 ! ────────────────── ☑ 规则来源统计 ──────────────────
 !  130,320 条  AdRules DNS List [AdRules DNS List]
 !   86,121 条  anti-ad 官方规则
 !    7,891 条  海哥规则
-!    7,477 条  AdGuard DNS Filter 官方 [AdGuard DNS filter]
+!    7,506 条  AdGuard DNS Filter 官方 [AdGuard DNS filter]
 !    5,440 条  1007-Hosts
 !    4,094 条  5460 [酷安广告规则]
 !    2,713 条  OISD 拦截规则 [oisd small]
@@ -224157,7 +224157,7 @@
 ! 📝 规则说明：Filter composed of several other filters (AdGuard Base filter, Tracking Protection filter, Mobile ads filter, EasyList, EasyPrivacy, etc) and simplified specifically to be better compatible with DNS-level ad blocking.
 ! 🔗 原始地址：https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
 ! ==============================================
-! 📊 本区规则：7477 条
+! 📊 本区规则：7506 条
 ! ==============================================
 ||pockett3.com^
 ||9hito.com^
@@ -226960,17 +226960,20 @@
 ||5vj6mblyle2um1n1hu6.cfd^
 ||5wqv7b31jukmz5x1oyowwjv9x793t9ew6ql.rest^
 ||5y85wofteebmn44nl2nkwmb69.cfd^
+||abmdrsmcbgarj.site^
 ||abmlkakuxs.in^
 ||adkybbwirviiw.site^
 ||algomandarcy.rest^
 ||althingrochet.rest^
 ||amacjcyebnfss.online^
 ||aprioribld.cfd^
+||azerion.com^
 ||baithexscind.rest^
 ||bbb0b3491e.com^
 ||bedcaseflexohusheen.cfd^
 ||beetleaurora.mobi^
 ||beewortabletscatoma.cyou^
+||bikiewayman.click^
 ||bkqnrhgwrzcwi.website^
 ||blkbxfwnydrjq.online^
 ||blxfikcgzucfy.site^
@@ -226982,12 +226985,15 @@
 ||ckkcgthrbjjaw.space^
 ||complexknife.pro^
 ||courageferia.rest^
+||cratevamoses.rest^
 ||crbeholdmildly.cfd^
+||cutbackeartagpallar.cfd^
 ||dazzlingbonnet.biz^
 ||dcrrffmhvhgfw.space^
 ||decatepooch.rest^
 ||delousepapayan.rest^
 ||desatkevaubkl.website^
+||dldcxdnpywxrp.website^
 ||dulcityoverby.cfd^
 ||ekergreases.cyou^
 ||eruxqubjoayra.website^
@@ -226997,10 +227003,12 @@
 ||ezzb5t89xwnq65pxem3iwfm3hu4j7z4y4nkq.cfd^
 ||femmescyclope.rest^
 ||fgxpappgwtotp.space^
+||findsgallah.cfd^
 ||fiyjggudbgdhs.website^
 ||flawnamlitithal.cyou^
 ||fuchidespondprendre.cfd^
 ||fxdppnfcsgqlq.online^
+||galanasrenne.cfd^
 ||geminiunix.click^
 ||ghjlpclugjg.com^
 ||glojprvnpbfnh.online^
@@ -227014,13 +227022,18 @@
 ||howlstrompslocals.cyou^
 ||hsidzjaffpbjf.website^
 ||hxxpokeefcphi.online^
+||hyth.io^
 ||iighmjdhphjpn.space^
 ||ingfree.website^
 ||iynwqlojcabnb.website^
 ||k9uowlvjrniipm8pk2.rest^
+||kajeputlimo.com^
 ||kcbfddwk.com^
+||kqgwzkikouvmk.site^
+||kumquatniter.click^
 ||kwoqozsqpceht.website^
 ||larixinsakulya.com^
+||lqubogxgtysiv.website^
 ||lxuqpbtfggxls.website^
 ||lyxyoqxpvurah.website^
 ||manacleteisepelike.cyou^
@@ -227031,11 +227044,15 @@
 ||moosemist.com^
 ||mosscore.xyz^
 ||mtfggahspuo.com^
+||nebackdextrinjarsful.cyou^
+||niobepaeans.cyou^
 ||nmzvzncracksu.site^
 ||nsqkxjuxssoop.site^
 ||nvvygwtdhklwu.site^
 ||o3i7ognj25hinjw3pfvtm.rest^
 ||ocdaljolcvi.in^
+||odlovxuwgxbgv.website^
+||odonatezinnias.rest^
 ||oeokwelbdyfev.space^
 ||olfalxrmjvnun.site^
 ||onedir.xyz^
@@ -227047,7 +227064,11 @@
 ||puffycoaidkerries.cfd^
 ||pwlsevyawfzfg.site^
 ||qbqxtbcrfvtfm.site^
+||qlttpzxtxpjcr.site^
+||qpzatnzop.com^
 ||quincyneurism.cyou^
+||rebutnaturae.cfd^
+||reliablecrown.com^
 ||rpligoqpmtopr.space^
 ||rrfujqaqjegdc.space^
 ||rufedoaismlgl.space^
@@ -227058,14 +227079,17 @@
 ||shellydeitiespowwow.cyou^
 ||shtfcyyfnnhvf.site^
 ||sktryrkcmhzfh.space^
+||sledgenoughts.click^
 ||smoothglove.biz^
 ||snitzparsecs.cfd^
+||socmenknosps.cfd^
 ||stoneaster.com^
 ||stuntspinko.click^
 ||subdualparged.click^
 ||sulqwycuvqpa.in^
 ||talbatecndfvy.space^
 ||tfnuqyyuukpqs.site^
+||tgjknfxifikkp.space^
 ||tjjfqxhnoawdu.space^
 ||tjpgfjnfrqbpq.website^
 ||tknpuaxrsmlqu.space^
@@ -227076,10 +227100,13 @@
 ||trifleaswing.cyou^
 ||tvvkgclmndaox.space^
 ||u4k77pbxl14be7ioitfx2z.cfd^
+||ucfesmtmlxouy.space^
 ||ujbybzwbejtnm.space^
 ||upcrowdtethers.com^
 ||vojrkbqkhgtme.online^
+||vyekmahherpns.online^
 ||wofjmcsdwkimt.online^
+||wquygfofdsatv.online^
 ||wtkofgtkpbjip.online^
 ||wyggfuwovywst.online^
 ||xbqpvtqylfpwy.space^
@@ -227089,6 +227116,7 @@
 ||zfixejhttpqyf.website^
 ||zflxggtfvocwh.online^
 ||zgzbgbccjjalo.online^
+||zpwlsqkikhcdx.space^
 ||zvlsqahpnaroo.online^
 ||3ckz.com^
 ||3vetz.com^
@@ -227609,6 +227637,7 @@
 ||yobee.it^
 ||yohtads.com^
 ||allycode.com^
+||birdskeeper.com^
 ||bookroadtest.com^
 ||coachingalerts.com^
 ||counter-go.de^
@@ -227628,6 +227657,7 @@
 ||affiliation.planethoster.info^
 ||analytics.greensender.pl^
 ||api.reo.dev^
+||beacons-wbd.mediamelon.com^
 ||plausibleio.workers.dev^
 ||widgets.trustedshops.com^
 ||ad.syncad.kr^
@@ -228025,7 +228055,6 @@
 ||js.evtr.nordiskemedier.dk^
 ||js.glitnoraffiliates.com^
 ||js.multibrandaffiliates.com^
-||jsc.native.azerion.com^
 ||lanapengar.expressen.se^
 ||lararforbundet.analytics.ozzi.io^
 ||leadconnect.ipmaxi.se^

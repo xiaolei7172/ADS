@@ -3,19 +3,19 @@
 ! 📌 规则名称：天影规则聚合 · 广告拦截规则
 ! 📝 规则说明：屏蔽全网广告、弹窗、跟踪、恶意域名
 ! 🌐 项目地址：https://github.com/xiaolei7172/ADS
-! ⏰ 更新时间：2026-12-03 09:23:50（北京时间）
-! 📊 有效规则：275930 条
+! ⏰ 更新时间：2026-12-03 11:03:53（北京时间）
+! 📊 有效规则：275959 条
 ! 🔄 更新频率：每日自动更新（北京时间 08:00）
 ! ======================================================================
 ! Title: 📌 天影规则聚合 · 广告拦截规则 📌
-! Description: ⏰ 更新时间 2026-12-03 09:23:50 | ✅ 有效规则 275930 条
+! Description: ⏰ 更新时间 2026-12-03 11:03:53 | ✅ 有效规则 275959 条
 ! ────────────────── ☑ 规则来源统计 ──────────────────
 !  136,112 条  AdRules DNS List [AdRules DNS List]
 !   87,762 条  anti-ad 官方规则
 !   12,412 条  5460 [酷安广告规则]
 !   11,246 条  1007-Hosts
 !    9,892 条  海哥规则
-!    8,484 条  AdGuard DNS Filter 官方 [AdGuard DNS filter]
+!    8,513 条  AdGuard DNS Filter 官方 [AdGuard DNS filter]
 !    2,979 条  OISD 拦截规则 [oisd small]
 !    2,207 条  本地自定义规则
 !    1,488 条  URLhaus 恶意域名黑名单 [Malicious URL Blocklist (URLHaus)]
@@ -241030,6 +241030,7 @@ dlsdk.appsflyer.com^
 ||5vj6mblyle2um1n1hu6.cfd^
 ||5wqv7b31jukmz5x1oyowwjv9x793t9ew6ql.rest^
 ||5y85wofteebmn44nl2nkwmb69.cfd^
+||abmdrsmcbgarj.site^
 ||abmlkakuxs.in^
 ||ad.linksynergy.com^
 ||adkybbwirviiw.site^
@@ -241038,11 +241039,13 @@ dlsdk.appsflyer.com^
 ||althingrochet.rest^
 ||amacjcyebnfss.online^
 ||aprioribld.cfd^
+||azerion.com^
 ||baithexscind.rest^
 ||bbb0b3491e.com^
 ||bedcaseflexohusheen.cfd^
 ||beetleaurora.mobi^
 ||beewortabletscatoma.cyou^
+||bikiewayman.click^
 ||bkqnrhgwrzcwi.website^
 ||blkbxfwnydrjq.online^
 ||blxfikcgzucfy.site^
@@ -241054,13 +241057,16 @@ dlsdk.appsflyer.com^
 ||ckkcgthrbjjaw.space^
 ||complexknife.pro^
 ||courageferia.rest^
+||cratevamoses.rest^
 ||crbeholdmildly.cfd^
+||cutbackeartagpallar.cfd^
 ||daleelerah.info
 ||dazzlingbonnet.biz^
 ||dcrrffmhvhgfw.space^
 ||decatepooch.rest^
 ||delousepapayan.rest^
 ||desatkevaubkl.website^
+||dldcxdnpywxrp.website^
 ||dulcityoverby.cfd^
 ||ekergreases.cyou^
 ||eruxqubjoayra.website^
@@ -241070,10 +241076,12 @@ dlsdk.appsflyer.com^
 ||ezzb5t89xwnq65pxem3iwfm3hu4j7z4y4nkq.cfd^
 ||femmescyclope.rest^
 ||fgxpappgwtotp.space^
+||findsgallah.cfd^
 ||fiyjggudbgdhs.website^
 ||flawnamlitithal.cyou^
 ||fuchidespondprendre.cfd^
 ||fxdppnfcsgqlq.online^
+||galanasrenne.cfd^
 ||geminiunix.click^
 ||ghjlpclugjg.com^
 ||glojprvnpbfnh.online^
@@ -241087,13 +241095,18 @@ dlsdk.appsflyer.com^
 ||howlstrompslocals.cyou^
 ||hsidzjaffpbjf.website^
 ||hxxpokeefcphi.online^
+||hyth.io^
 ||iighmjdhphjpn.space^
 ||ingfree.website^
 ||iynwqlojcabnb.website^
 ||k9uowlvjrniipm8pk2.rest^
+||kajeputlimo.com^
 ||kcbfddwk.com^
+||kqgwzkikouvmk.site^
+||kumquatniter.click^
 ||kwoqozsqpceht.website^
 ||larixinsakulya.com^
+||lqubogxgtysiv.website^
 ||lxuqpbtfggxls.website^
 ||lyxyoqxpvurah.website^
 ||manacleteisepelike.cyou^
@@ -241104,11 +241117,15 @@ dlsdk.appsflyer.com^
 ||moosemist.com^
 ||mosscore.xyz^
 ||mtfggahspuo.com^
+||nebackdextrinjarsful.cyou^
+||niobepaeans.cyou^
 ||nmzvzncracksu.site^
 ||nsqkxjuxssoop.site^
 ||nvvygwtdhklwu.site^
 ||o3i7ognj25hinjw3pfvtm.rest^
 ||ocdaljolcvi.in^
+||odlovxuwgxbgv.website^
+||odonatezinnias.rest^
 ||oeokwelbdyfev.space^
 ||olfalxrmjvnun.site^
 ||onedir.xyz^
@@ -241120,7 +241137,11 @@ dlsdk.appsflyer.com^
 ||puffycoaidkerries.cfd^
 ||pwlsevyawfzfg.site^
 ||qbqxtbcrfvtfm.site^
+||qlttpzxtxpjcr.site^
+||qpzatnzop.com^
 ||quincyneurism.cyou^
+||rebutnaturae.cfd^
+||reliablecrown.com^
 ||rpligoqpmtopr.space^
 ||rrfujqaqjegdc.space^
 ||rufedoaismlgl.space^
@@ -241131,14 +241152,17 @@ dlsdk.appsflyer.com^
 ||shellydeitiespowwow.cyou^
 ||shtfcyyfnnhvf.site^
 ||sktryrkcmhzfh.space^
+||sledgenoughts.click^
 ||smoothglove.biz^
 ||snitzparsecs.cfd^
+||socmenknosps.cfd^
 ||stoneaster.com^
 ||stuntspinko.click^
 ||subdualparged.click^
 ||sulqwycuvqpa.in^
 ||talbatecndfvy.space^
 ||tfnuqyyuukpqs.site^
+||tgjknfxifikkp.space^
 ||tjjfqxhnoawdu.space^
 ||tjpgfjnfrqbpq.website^
 ||tknpuaxrsmlqu.space^
@@ -241149,10 +241173,13 @@ dlsdk.appsflyer.com^
 ||trifleaswing.cyou^
 ||tvvkgclmndaox.space^
 ||u4k77pbxl14be7ioitfx2z.cfd^
+||ucfesmtmlxouy.space^
 ||ujbybzwbejtnm.space^
 ||upcrowdtethers.com^
 ||vojrkbqkhgtme.online^
+||vyekmahherpns.online^
 ||wofjmcsdwkimt.online^
+||wquygfofdsatv.online^
 ||wtkofgtkpbjip.online^
 ||wyggfuwovywst.online^
 ||xbqpvtqylfpwy.space^
@@ -241162,6 +241189,7 @@ dlsdk.appsflyer.com^
 ||zfixejhttpqyf.website^
 ||zflxggtfvocwh.online^
 ||zgzbgbccjjalo.online^
+||zpwlsqkikhcdx.space^
 ||zvlsqahpnaroo.online^
 ||3ckz.com^
 ||3vetz.com^
@@ -241710,6 +241738,7 @@ dlsdk.appsflyer.com^
 ||n.gemini.yahoo.com^
 ||tpc.googlesyndication.com^
 ||allycode.com^
+||birdskeeper.com^
 ||bookroadtest.com^
 ||coachingalerts.com^
 ||counter-go.de^
@@ -241741,6 +241770,7 @@ dlsdk.appsflyer.com^
 ||api.reo.dev^
 ||banner.appsflyersdk.com^
 ||beacon.aimtell.com^
+||beacons-wbd.mediamelon.com^
 ||count-server.sharethis.com^
 ||d.shareaholic.com^
 ||dash.getsitecontrol.com^
@@ -242209,7 +242239,6 @@ dlsdk.appsflyer.com^
 ||js.glitnoraffiliates.com^
 ||js.hsleadflows.net^
 ||js.multibrandaffiliates.com^
-||jsc.native.azerion.com^
 ||jssdkcdns.mparticle.com^
 ||js.hs-banner.com^
 ||lanapengar.expressen.se^

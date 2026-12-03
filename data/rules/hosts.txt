@@ -2,7 +2,7 @@
 # 由 dns.txt 折叠前的完整域名集转换，含全部子域，覆盖与 AdGuard 语义对齐
 # ⚠️ hosts 只能精确匹配，拦不到未列出的子域；需要完整子域覆盖请用 dns.txt / smartdns.conf / surge.list
 # 📌 项目地址：https://github.com/xiaolei7172/ADS
-# 🔖 内容指纹：97207c0ede6d | 📊 有效规则：263137 条 | ⏰ 变更时间见 git 提交记录
+# 🔖 内容指纹：49c4711ea613 | 📊 有效规则：263166 条 | ⏰ 变更时间见 git 提交记录
 # 🔄 更新频率：每日自动更新（北京时间 08:00）
 0.0.0.0 ads3-normal-hl.zijieapi.com
 0.0.0.0 ads3-normal-lf.zijieapi.com
@@ -236885,6 +236885,7 @@
 0.0.0.0 5vj6mblyle2um1n1hu6.cfd
 0.0.0.0 5wqv7b31jukmz5x1oyowwjv9x793t9ew6ql.rest
 0.0.0.0 5y85wofteebmn44nl2nkwmb69.cfd
+0.0.0.0 abmdrsmcbgarj.site
 0.0.0.0 abmlkakuxs.in
 0.0.0.0 adkybbwirviiw.site
 0.0.0.0 ads.lemmatechnologies.com
@@ -236892,11 +236893,13 @@
 0.0.0.0 althingrochet.rest
 0.0.0.0 amacjcyebnfss.online
 0.0.0.0 aprioribld.cfd
+0.0.0.0 azerion.com
 0.0.0.0 baithexscind.rest
 0.0.0.0 bbb0b3491e.com
 0.0.0.0 bedcaseflexohusheen.cfd
 0.0.0.0 beetleaurora.mobi
 0.0.0.0 beewortabletscatoma.cyou
+0.0.0.0 bikiewayman.click
 0.0.0.0 bkqnrhgwrzcwi.website
 0.0.0.0 blkbxfwnydrjq.online
 0.0.0.0 blxfikcgzucfy.site
@@ -236908,12 +236911,15 @@
 0.0.0.0 ckkcgthrbjjaw.space
 0.0.0.0 complexknife.pro
 0.0.0.0 courageferia.rest
+0.0.0.0 cratevamoses.rest
 0.0.0.0 crbeholdmildly.cfd
+0.0.0.0 cutbackeartagpallar.cfd
 0.0.0.0 dazzlingbonnet.biz
 0.0.0.0 dcrrffmhvhgfw.space
 0.0.0.0 decatepooch.rest
 0.0.0.0 delousepapayan.rest
 0.0.0.0 desatkevaubkl.website
+0.0.0.0 dldcxdnpywxrp.website
 0.0.0.0 dulcityoverby.cfd
 0.0.0.0 ekergreases.cyou
 0.0.0.0 eruxqubjoayra.website
@@ -236923,10 +236929,12 @@
 0.0.0.0 ezzb5t89xwnq65pxem3iwfm3hu4j7z4y4nkq.cfd
 0.0.0.0 femmescyclope.rest
 0.0.0.0 fgxpappgwtotp.space
+0.0.0.0 findsgallah.cfd
 0.0.0.0 fiyjggudbgdhs.website
 0.0.0.0 flawnamlitithal.cyou
 0.0.0.0 fuchidespondprendre.cfd
 0.0.0.0 fxdppnfcsgqlq.online
+0.0.0.0 galanasrenne.cfd
 0.0.0.0 geminiunix.click
 0.0.0.0 ghjlpclugjg.com
 0.0.0.0 glojprvnpbfnh.online
@@ -236940,13 +236948,18 @@
 0.0.0.0 howlstrompslocals.cyou
 0.0.0.0 hsidzjaffpbjf.website
 0.0.0.0 hxxpokeefcphi.online
+0.0.0.0 hyth.io
 0.0.0.0 iighmjdhphjpn.space
 0.0.0.0 ingfree.website
 0.0.0.0 iynwqlojcabnb.website
 0.0.0.0 k9uowlvjrniipm8pk2.rest
+0.0.0.0 kajeputlimo.com
 0.0.0.0 kcbfddwk.com
+0.0.0.0 kqgwzkikouvmk.site
+0.0.0.0 kumquatniter.click
 0.0.0.0 kwoqozsqpceht.website
 0.0.0.0 larixinsakulya.com
+0.0.0.0 lqubogxgtysiv.website
 0.0.0.0 lxuqpbtfggxls.website
 0.0.0.0 lyxyoqxpvurah.website
 0.0.0.0 manacleteisepelike.cyou
@@ -236957,11 +236970,15 @@
 0.0.0.0 moosemist.com
 0.0.0.0 mosscore.xyz
 0.0.0.0 mtfggahspuo.com
+0.0.0.0 nebackdextrinjarsful.cyou
+0.0.0.0 niobepaeans.cyou
 0.0.0.0 nmzvzncracksu.site
 0.0.0.0 nsqkxjuxssoop.site
 0.0.0.0 nvvygwtdhklwu.site
 0.0.0.0 o3i7ognj25hinjw3pfvtm.rest
 0.0.0.0 ocdaljolcvi.in
+0.0.0.0 odlovxuwgxbgv.website
+0.0.0.0 odonatezinnias.rest
 0.0.0.0 oeokwelbdyfev.space
 0.0.0.0 olfalxrmjvnun.site
 0.0.0.0 onedir.xyz
@@ -236973,7 +236990,11 @@
 0.0.0.0 puffycoaidkerries.cfd
 0.0.0.0 pwlsevyawfzfg.site
 0.0.0.0 qbqxtbcrfvtfm.site
+0.0.0.0 qlttpzxtxpjcr.site
+0.0.0.0 qpzatnzop.com
 0.0.0.0 quincyneurism.cyou
+0.0.0.0 rebutnaturae.cfd
+0.0.0.0 reliablecrown.com
 0.0.0.0 rpligoqpmtopr.space
 0.0.0.0 rrfujqaqjegdc.space
 0.0.0.0 rufedoaismlgl.space
@@ -236984,14 +237005,17 @@
 0.0.0.0 shellydeitiespowwow.cyou
 0.0.0.0 shtfcyyfnnhvf.site
 0.0.0.0 sktryrkcmhzfh.space
+0.0.0.0 sledgenoughts.click
 0.0.0.0 smoothglove.biz
 0.0.0.0 snitzparsecs.cfd
+0.0.0.0 socmenknosps.cfd
 0.0.0.0 stoneaster.com
 0.0.0.0 stuntspinko.click
 0.0.0.0 subdualparged.click
 0.0.0.0 sulqwycuvqpa.in
 0.0.0.0 talbatecndfvy.space
 0.0.0.0 tfnuqyyuukpqs.site
+0.0.0.0 tgjknfxifikkp.space
 0.0.0.0 tjjfqxhnoawdu.space
 0.0.0.0 tjpgfjnfrqbpq.website
 0.0.0.0 tknpuaxrsmlqu.space
@@ -237002,10 +237026,13 @@
 0.0.0.0 trifleaswing.cyou
 0.0.0.0 tvvkgclmndaox.space
 0.0.0.0 u4k77pbxl14be7ioitfx2z.cfd
+0.0.0.0 ucfesmtmlxouy.space
 0.0.0.0 ujbybzwbejtnm.space
 0.0.0.0 upcrowdtethers.com
 0.0.0.0 vojrkbqkhgtme.online
+0.0.0.0 vyekmahherpns.online
 0.0.0.0 wofjmcsdwkimt.online
+0.0.0.0 wquygfofdsatv.online
 0.0.0.0 wtkofgtkpbjip.online
 0.0.0.0 wyggfuwovywst.online
 0.0.0.0 xbqpvtqylfpwy.space
@@ -237015,6 +237042,7 @@
 0.0.0.0 zfixejhttpqyf.website
 0.0.0.0 zflxggtfvocwh.online
 0.0.0.0 zgzbgbccjjalo.online
+0.0.0.0 zpwlsqkikhcdx.space
 0.0.0.0 zvlsqahpnaroo.online
 0.0.0.0 3ckz.com
 0.0.0.0 3vetz.com
@@ -237554,6 +237582,7 @@
 0.0.0.0 beap.gemini.yahoo.com
 0.0.0.0 n.gemini.yahoo.com
 0.0.0.0 allycode.com
+0.0.0.0 birdskeeper.com
 0.0.0.0 bookroadtest.com
 0.0.0.0 coachingalerts.com
 0.0.0.0 counter-go.de
@@ -237581,6 +237610,7 @@
 0.0.0.0 api.reo.dev
 0.0.0.0 banner.appsflyersdk.com
 0.0.0.0 beacon.aimtell.com
+0.0.0.0 beacons-wbd.mediamelon.com
 0.0.0.0 count-server.sharethis.com
 0.0.0.0 d.shareaholic.com
 0.0.0.0 dash.getsitecontrol.com
@@ -238034,7 +238064,6 @@
 0.0.0.0 js.glitnoraffiliates.com
 0.0.0.0 js.hsleadflows.net
 0.0.0.0 js.multibrandaffiliates.com
-0.0.0.0 jsc.native.azerion.com
 0.0.0.0 js.hs-banner.com
 0.0.0.0 lanapengar.expressen.se
 0.0.0.0 lararforbundet.analytics.ozzi.io
