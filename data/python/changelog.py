@@ -28,6 +28,7 @@ MARK_S, MARK_E = "<!-- CHANGELOG:START -->", "<!-- CHANGELOG:END -->"
 INSERT_BEFORE = "## 🧪 拦截效果在线测试"
 
 MAX_COMMITS = 200      # 最多扫这么多条提交，防历史过长
+MAX_DAYS = 7           # README 只保留最近 N 个日期分组，更早的看 Commits 链接
 BEIJING = timezone(timedelta(hours=8))
 
 # 提交主题的 emoji → 类型标签；未命中的归入「其他」
@@ -128,7 +129,7 @@ def render():
         f"完整记录见 [Commits]({REPO_URL}/commits/master)。",
         "",
     ]
-    for i, day in enumerate(order):
+    for i, day in enumerate(order[:MAX_DAYS]):
         items = groups[day]
         rows = []
         for h, subj in items:
