@@ -18,9 +18,9 @@
 
 ## 📊 项目统计
 
-🕒 **更新时间**：2026-12-04 17:18:05（北京时间）
+🕒 **更新时间**：2026-12-04 17:40:23（北京时间）
 
-🚫 **广告拦截规则**：276431 条
+🚫 **广告拦截规则**：276430 条
 
 🌐 **DNS 拦截域名**：249598 个
 
@@ -147,6 +147,8 @@ https://raw.githubusercontent.com/xiaolei7172/ADS/v2026.11.07/data/rules/dns.txt
 
 | 类型 | 变更内容 | 提交 |
 | :--- | :--- | :--- |
+| 🔧 修复 | 修复 9 项审查问题（4🔴+5🟠）：尾点规范化/分支Tag/Probe污染/Token安全等 | [`68e80b1`](https://github.com/xiaolei7172/ADS/commit/68e80b1) |
+| 📖 文档 | 修正上游构成表述歧义（6 个为配置文件非规则源） | [`145ef8f`](https://github.com/xiaolei7172/ADS/commit/145ef8f) |
 | 📖 文档 | README 精简改写：872→233 行，更新历史限 7 天防膨胀 | [`79b5bb2`](https://github.com/xiaolei7172/ADS/commit/79b5bb2) |
 
 <details>
