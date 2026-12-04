@@ -28,7 +28,7 @@ from collections import Counter
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
-from common import RULES_DIR, MOD_DIR, TMP_DIR, block_domain, allow_domain
+from common import RULES_DIR, MOD_DIR, TMP_DIR, block_domain, allow_domain, beijing_now
 from formats import BY_NAME
 
 DNS_FLOOR = 50000
@@ -296,7 +296,10 @@ if os.path.exists(dead_path):
     m = re.search(r"生成时间：(\d{4}-\d{2}-\d{2})", head)
     if m:
         try:
-            dead_age = (datetime.date.today()
+            # 用北京时间而非 date.today()：CI 容器时钟是 UTC，与北京时间
+            # 最多差一天，凌晨时段会把当天生成的 dead.txt 误算成"昨天"或
+            # "明天"（负数），导致时效告警错位。
+            dead_age = (datetime.date.fromisoformat(beijing_now()[:10])
                         - datetime.date.fromisoformat(m.group(1))).days
         except ValueError:
             dead_age = None

@@ -383,6 +383,16 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    # 🛡️ --limit 调试模式防污染：只探前 N 条时 dead.txt / 快照都是残缺的，
+    # 若照常覆盖正式文件，会批量丢失旧死域、未探测域被快照标记"已覆盖"，
+    # 后续增量探测再也不会补测它们。重定向到 TMP_DIR（gitignore，不入库）。
+    if args.limit:
+        os.makedirs(TMP_DIR, exist_ok=True)
+        args.out = os.path.join(TMP_DIR, f"dead.limited.{args.limit}.txt")
+        args.snapshot = os.path.join(TMP_DIR, f"snapshot.limited.{args.limit}.txt")
+        print(f"🧪 --limit {args.limit} 调试模式：结果写入 data/tmp/，"
+              f"不覆盖正式 dead.txt / 快照（探测口径残缺，仅供排查）")
+
     print(f"🔍 死规则探测  {beijing_now()}  {'（增量模式）' if args.incremental else '（全量模式）'}")
 
     if not os.path.exists(args.source):

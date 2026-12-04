@@ -21,7 +21,7 @@ sys.path.insert(0, SCRIPT_DIR)
 from common import (
     RULES_DIR, TMP_DIR, MOD_DIR,
     allow_domain, block_domain, is_allowed, is_junk_hosts_line, count_valid_lines, valid_domain,
-    hosts_target,
+    hosts_target, normalize_tail_dot,
 )
 
 os.makedirs(TMP_DIR, exist_ok=True)
@@ -221,6 +221,8 @@ def append_black(path):
             line = line.strip()
             if not line or line.startswith(("!", "#", "[", "@@")):
                 continue
+            # 🩹 尾点规则规范化（与 filter-dns 的 block_domain 口径统一）
+            line = normalize_tail_dot(line)
             # 回环地址行（127.0.0.1 localhost 之类）直接丢弃
             if is_junk_hosts_line(line):
                 junk_skipped += 1
@@ -386,6 +388,11 @@ for line in black_output:
         if hd and is_allowed(hd, allow_domain_set):
             blocked_by_white += 1
             continue
+        # 分母口径修正：hosts 行通过白名单检查、确实保留下来了，
+        # 也应计入 kept_block_rules。否则大量 hosts 保留行不进分母，
+        # 白名单移除比例被系统性高估（实测约 5% 偏差），熔断阈值失准。
+        if hd:
+            kept_block_rules += 1
     final_black.append(line)
 
 # ==========================================

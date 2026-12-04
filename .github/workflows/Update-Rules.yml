@@ -18,6 +18,9 @@ on:
   #   data/stats，不在监听范围内，因此不会自我触发形成循环。
   #   探测工作流提交 dead.txt / probe-snapshot.txt 会触发一次重建，这是期望行为。
   push:
+    # 只响应 master：功能分支改 python/tests 不该触发正式发布流程，
+    # 否则一次调试提交就会打仓库级 vYYYY.MM.DD 标签、发布半成品产物。
+    branches: [master]
     paths:
       - 'data/mod/**'
       - 'data/python/**'
@@ -160,7 +163,8 @@ jobs:
       #    git diff v1..v2 一样能用。
       # ==============================================
       - name: Tag Release
-        if: steps.push.outputs.changed == 'true'
+        # 双保险：即便 workflow_dispatch 在功能分支手动触发，也不打正式版本标签
+        if: steps.push.outputs.changed == 'true' && github.ref == 'refs/heads/master'
         run: |
           set -eu
           base="v$(TZ=Asia/Shanghai date +'%Y.%m.%d')"
@@ -181,10 +185,13 @@ jobs:
       #    Secret GIST_SECRET，未配置时自动跳过
       # ==============================================
       - name: Prepare Badge Message
+        # 规则无变化时不生成徽章文案：badge_msg.py 用当前时间当更新时间，
+        # 每天写一次会让徽章显示"今天更新"，实际规则停在几天前，误导用户。
+        if: steps.push.outputs.changed == 'true'
         run: echo "BADGE_MSG=$(python ./data/python/badge_msg.py)" >> "$GITHUB_ENV"
 
       - name: Update Badge
-        if: ${{ vars.GIST_ID != '' }}
+        if: ${{ steps.push.outputs.changed == 'true' && vars.GIST_ID != '' }}
         uses: schneegans/dynamic-badges-action@e9a478b16159b4d31420099ba146cdc50f134483  # v1.7.0
         with:
           auth: ${{ secrets.GIST_SECRET }}
@@ -268,6 +275,9 @@ jobs:
       # 出事时完全无据可查）
       # ==============================================
       - name: Delete workflow runs
+        # always()：失败的运行记录更该清理，否则反复失败时旧记录堆积、
+        # 且成功步骤被跳过会连带跳过清理，保留策略形同虚设。
+        if: always()
         uses: Mattraks/delete-workflow-runs@0cf693bc9909e5e867ee8f27b813224ba862939c  # v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

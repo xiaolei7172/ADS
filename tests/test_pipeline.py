@@ -19,7 +19,7 @@ FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 
 from common import (  # noqa: E402
     valid_domain, block_domain, allow_domain, hosts_target,
-    is_junk_hosts_line, is_allowed, find_shadowed_parents,
+    is_junk_hosts_line, is_allowed, find_shadowed_parents, normalize_tail_dot,
 )
 from fetch import mirror_urls, split_raw_path  # noqa: E402
 
@@ -122,6 +122,35 @@ class TestAutoHeal(unittest.TestCase):
         self.assertEqual(
             find_shadowed_parents(allow, blocked, set(), set()),
             {"a.b.example.com": "b.example.com"})
+
+
+class TestTailDotNormalization(unittest.TestCase):
+    """上游脏语法 ||domain.^ 必须规范化，否则 merge 白名单过滤失效、
+    adblock.txt 与 dns.txt 对同一域判定不一致（实测 cloudfront.net.^）。"""
+
+    def test_tail_dot_stripped(self):
+        self.assertEqual(
+            normalize_tail_dot("||d7tif5m5alcud.cloudfront.net.^"),
+            "||d7tif5m5alcud.cloudfront.net^")
+
+    def test_clean_rule_unchanged(self):
+        self.assertEqual(normalize_tail_dot("||ads.example.com^"),
+                         "||ads.example.com^")
+
+    def test_hosts_line_unchanged(self):
+        self.assertEqual(normalize_tail_dot("0.0.0.0 ads.example.com"),
+                         "0.0.0.0 ads.example.com")
+
+    def test_allow_rule_unchanged(self):
+        self.assertEqual(normalize_tail_dot("@@||ads.example.com^"),
+                         "@@||ads.example.com^")
+
+    def test_normalized_rule_parses_same_domain(self):
+        # 规范化前后 block_domain 得到的域相同（DNS 语义不变）
+        self.assertEqual(
+            block_domain(normalize_tail_dot("||x.cloudfront.net.^")),
+            block_domain("||x.cloudfront.net^"))
+        self.assertEqual(block_domain("||x.cloudfront.net.^"), "x.cloudfront.net")
 
 
 class TestMirrorUrls(unittest.TestCase):

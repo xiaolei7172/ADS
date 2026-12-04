@@ -39,6 +39,20 @@ def valid_domain(d):
     return bool(d) and bool(RE_DOMAIN.match(d))
 
 
+def normalize_tail_dot(line):
+    """规范上游脏语法 ||domain.^ → ||domain^（末尾空标签等价于无尾点）。
+
+    不规范化会让 merge 的白名单过滤用 line[2:-1] 取到带尾点的域，
+    is_allowed('domain.') 匹配不到 → 本该放行的域漏进 adblock.txt，
+    而 filter-dns 用 block_domain()（内部 strip('.')）能正确扣掉，
+    两份产物对同一域判定不一致。管线入口统一规范化可消除该分歧。
+    非 ||...^ 形态原样返回。
+    """
+    if line.startswith("||") and line.endswith(".^"):
+        return line[:-2] + "^"
+    return line
+
+
 def block_domain(line):
     """||domain^ → 合法域名；其余返回 None"""
     m = RE_BLOCK_DOMAIN.match(line.strip())

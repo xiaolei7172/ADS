@@ -79,6 +79,10 @@ jobs:
           fi
 
       - name: Commit dead.txt
+        # limit 是调试参数：只探测前 N 条，dead.txt/快照都是残缺的。
+        # 若照常提交会批量丢失旧死域，且未探测域被快照标记为"已覆盖"、
+        # 后续永远不再全量探测。调试模式禁止写回正式数据。
+        if: ${{ inputs.limit == '' }}
         run: |
           set -eu
           git config user.email "action@github.com"

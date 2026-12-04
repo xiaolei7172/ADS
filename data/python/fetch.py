@@ -151,8 +151,11 @@ def download_file(url, save_path, token=None):
         rc, err = _curl_once(u, save_path, is_api, token)
         if rc == 0:
             return True, "", u
-        # SSL 类错误：降级跳过证书校验再试一次（部分国内站点证书链残缺）
-        if rc in SSL_ERR_CODES:
+        # SSL 类错误：降级跳过证书校验再试一次（部分国内站点证书链残缺）。
+        # 🔒 但 API 通道带 Authorization Bearer token（具有 contents/issues 写权限），
+        # 用 -k 跳过校验会让中间人伪造证书截取 token——这条通道绝不降级，
+        # 宁可这一个镜像失败、走后面的镜像通道。规则源是纯文本，没有令牌可泄露。
+        if rc in SSL_ERR_CODES and not is_api:
             rc2, err2 = _curl_once(u, save_path, is_api, token, insecure=True)
             if rc2 == 0:
                 print(f"   ⚠️ {_host_of(u)} 证书校验失败，已跳过校验取回内容（内容仍经语法体检）")
