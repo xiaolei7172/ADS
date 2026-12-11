@@ -1,0 +1,127 @@
+! ============================================================
+! 精确剔除表（exact rule cancellation）· 优先级：最高
+! 逐条匹配"域名"本身，只删这一条规则，不触发父子域折叠。
+! 与白名单的区别：白名单会连带放行所有子域（例如 @@||bytedance.com^
+! 会把 20 条子域拦截一起废掉），剔除表只拆掉"过宽的那一条"，
+! 子域规则原样保留。用于上游把整公司主域 / API 网关一锅端的场景。
+!
+! 语法：||domain^   → 删除该域名的拦截规则（含 hosts 格式的同一域名）
+!       @@||domain^ → 删除该域名的放行规则
+! 校验：改完必须跑 check-quality.py + 逐条 curl 验证
+! ============================================================
+
+! ---------- 一、字节主域整域拦截：连带打死功能性基础设施 ----------
+||bytedance.com^
+! ↑ 这一条会把整个 bytedance.com 端掉，抖音/番茄/头条 的配置下发、设备标识、
+!   小程序容器全跟着挂。子域里真正的埋点/广告归因仍保持拦截（见下方清单末尾）
+||tnc3-aliec2.bytedance.com^
+||tnc3-alisc1.bytedance.com^
+||tnc3-alisc2.bytedance.com^
+||tnc3-bjlgy.bytedance.com^
+||scc.bytedance.com^
+||ttwid.bytedance.com^
+||microapp.bytedance.com^
+||ipolyfill-origin.bytedance.com^
+||cdn-tos-cn.bytedance.net^
+||www.bytedance.com^
+||jobs.bytedance.com^
+||abtestvm.bytedance.com^
+||webim.bytedance.com^
+! 仍保持拦截（埋点 / 广告归因）：||mssdk.bytedance.com^ ||mssdk-bu.bytedance.com^
+!   ||creativelab-proxy.bytedance.com^ ||dm.bytedance.com^ ||amcn.bytedance.com^
+! 说明：pitaya / ad-experience / ttwid / www / jobs / abtestvm / ipolyfill-origin
+!   早已被「当初白名单」整体放行，本表对它们是冗余保险（上游改白名单时兜底）。
+
+! ---------- 二、番茄小说内容 API：拦了 App 直接白屏 ----------
+! 本仓库 data/mod/adblock.txt 当初就明确"宁缺毋滥"没拦 api3-normal-lf，
+! 但海哥源把整族 api{3,5}-normal-* 全端了，这里逐条拆回。
+||api.fqnovel.com^
+||api3-normal.fqnovel.com^
+||api5-normal.fqnovel.com^
+||api3-normal-lf.fqnovel.com^
+||api3-normal-hl.fqnovel.com^
+||api3-normal-lq.fqnovel.com^
+||api5-normal-lf.fqnovel.com^
+||api5-normal-hl.fqnovel.com^
+||api5-normal-lq.fqnovel.com^
+||api3-normal-sinfonlineb.fqnovel.com^
+||api5-normal-sinfonlineb.fqnovel.com^
+||api3-normal-sinfonlinec.fqnovel.com^
+||api5-normal-sinfonlinec.fqnovel.com^
+! 仍保持拦截（日志 / 埋点 / 视频广告，不影响正文与章节加载）：
+!   ||log3-applog-*.fqnovel.com^ ||mon3-misc-*^ ||rtlog*^
+!   ||applog-*^ ||frontier100-toutiao-*^ ||v6-novelapp*.fqnovelvod.com^
+
+! ---------- 三、UC 根域：过宽的放行与过宽的拦截一起拆 ----------
+! @@||ucweb.com^ 把 46 条 UC 广告/追踪域全放行了（广告全漏）；
+! 但只删它又会让 ||ucweb.com^ 复活，把 u3 资源集群 / cms / ucsec 一起端掉。
+! 所以两条根域规则同时剔除，改为"逐条点名"：
+!   放行 → data/mod/whitelist.txt 里的 10 条功能子域
+!   拦截 → 保留下游 20 余条广告/追踪子域（adtrack / ucads / union / insight / utp …）
+@@||ucweb.com^
+||ucweb.com^
+
+! ---------- 四、大厂主域被整域拦：孤立规则，删掉零副作用 ----------
+! 三条都来自上游的"一锅端"写法，子域规则一条都没有（删除不影响任何其他拦截），
+! 但会让对应厂商全系产品 DNS 解析失败：
+!   360.cn    ← 1007-Hosts 的 0.0.0.0 360.cn，360 安全卫士/浏览器/驱动大师 全挂
+!   2345.com  ← 上游拦截源，2345 网址导航/看图王/安全卫士 全挂
+!   wechat.com← 上游拦截源，微信国际版网页与分享链接打不开
+||360.cn^
+||2345.com^
+! wechat.com 不在这里 —— 该域无广告价值（微信国际版官网），改由白名单整域放行，
+! 否则主域解除后，上游单列的 u/support/newres/dns/mmhead.c2c 5 条子域会生效，
+! 直接把微信国际版打死。
+
+! ---------- 五、白名单直接放行广告服务器：拆掉放行侧 ----------
+! ad.doubleclick.net  —— Google DART 展示广告投放主机（上游拦截集里有，被白名单吃了）
+! qznovelvod.com      —— 番茄小说阅读页广告位，被放行的是 9 条 vN-reading-ad 子域，
+!                        正文 CDN 走 fqnovelvod.com，剔除放行不影响阅读
+@@||ad.doubleclick.net^
+@@||qznovelvod.com^
+
+! ---------- 六、拼多多全 TLD 通配：连带拦掉官方移动端接入域 ----------
+! 海哥源写 ||pinduoduo.*^，意图是防 pinduoduo.xyz / pinduoduo.top 这类仿冒 TLD，
+! 但 pinduoduo.net 是拼多多官方域：实测 m.pinduoduo.net 的 CNAME 是
+! gw-c-sht-isp.pinduoduo.com（拼多多网关），根域与 www 的 A 记录与 pinduoduo.com
+! 同 IP（150.158.224.195）。拦了它，微信/QQ 里打开的拼多多分享落地页直接打不开，
+! 且 @@||pinduoduo.com^ 是另一个域、救不到。
+! 仿冒面已由单列规则覆盖：||pinduoduo.cn^（NS 是 22.cn 停放平台）、
+! ||myangkeduo.com^（仿冒 yangkeduo），不需要整品牌通配。
+||pinduoduo.*^
+
+! ---------- 七、白名单里躺着的广告 SDK 服务器：拆掉放行侧 ----------
+! 这几条都是上游白名单原样合并进 data/mod/whitelist.txt 的，上游在拦截侧
+! 拦、本地在放行侧放，结果这批广告域从来没生效过（dns.txt 里 0 条）。
+! 与第五节同一性质，都是「白名单把广告服务器放行了」。
+!
+! 取证（2026-11-07，20 并发 DNS + HTTP 实测）：
+!   sdk.e.qq.com          200 stgw，优量汇 SDK 入口（激励视频/开屏请求发起点）
+!   v.gdt.qq.com          403 nginx，广点通曝光上报（v=view）
+!   pgdt.gtimg.cn         400 NWSs，广点通广告素材 CDN
+!   open.e.kuaishou.com   200 tengine，快手联盟广告接口
+!   dc.sigmob.cn          200 nginx，Sigmob 激励视频/插屏
+! 全部可解析、全部返回广告服务特征，无一是功能域。拦截后对应 App 的
+! 广告请求发不出去，登录/支付/内容加载不经这些域，不影响功能。
+!
+! 注意：@@||qq.com^ 不在此列，也不要动。本地 adblock.txt 的 134 条腾讯
+! 广告域已按「本地规则豁免白名单」机制精选生效（merge.py 第 311 行），
+! 拆掉整域放行会让上游 400+ 条未人工筛选的 qq.com 规则一起复活，
+! 其中有 cfg.imtt.qq.com（X5 配置下发）、configsvr.msf.3g.qq.com（推送通道）。
+@@||sdk.e.qq.com^
+@@||v.gdt.qq.com^
+@@||pgdt.gtimg.cn^
+@@||open.e.kuaishou.com^
+@@||dc.sigmob.cn^
+
+! ---------- 八、腾讯云 CDN 调度域父域误拦：打死小黑盒/虎扑图片（2026-12-11 用户实测报障）----------
+! 上游把 ||tdnsstic1.cn^ 整个父域一锅端，tdnsstic1.cn 是腾讯云 CDN 的调度域名族
+! （*.sched.sma / sma-dk / legohp-dk .tdnsstic1.cn），大量正规 App 的图片资源走它调度：
+!   小黑盒 imgheybox.max-c.com / imgheybox1.max-c.com / cdn.max-c.com
+!   虎扑   i1~i4.hoopchina.com.cn
+! 双 DNS（223.5.5.5）实测这些图片域 CNAME 全部落到 *.tdnsstic1.cn，
+! 父域被拦 → App 图片整片裂图。该域本身是调度入口，不承载广告内容，
+! 广告投放走 App 侧广告 SDK（优量汇/穿山甲），不由这个 CDN 域下发。
+! 按 360.cn / bytedance.com 先例，剔除这条过宽父域规则；
+! 上游真正点名的 4 条广告调度节点改在 data/mod/adblock.txt 逐条补回，保留拦截。
+||tdnsstic1.cn^
