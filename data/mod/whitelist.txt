@@ -1,0 +1,447 @@
+@@||abtest.alibaba.com^
+@@||adashx.m.taobao.com^
+@@||aeventlog.beacon.qq.com^
+@@||apd-pcdnwxlogin.teg.tencent-cloud.net^
+@@||apd-pcdnwxnat.teg.tencent-cloud.net^
+@@||apd-pcdnwxstat.teg.tencent-cloud.net^
+@@||api.device.xiaomi.net^
+@@||api.sec.miui.com^
+@@||apmplus.volces.com^
+@@||apple.com^
+@@||assets.elemecdn.com^
+@@||astrategy.beacon.qq.com^
+@@||audid-api.taobao.com^
+@@||b1-data.ads.heytapmobi.com^
+@@||bbs-static.miyoushe.com^
+@@||bsync3-normal.zijieapi.com^
+@@||channels.weixin.qq.com^
+@@||cloudkit-api-cn.heytapmobi.com^
+@@||cnlogs.umengcloud.com^
+@@||dns.weixin.qq.com.cn^
+@@||errlog.umeng.com^
+@@||errnewlog.umeng.com^
+@@||f-cpay.snssdk.com^
+@@||gateway.kugou.com^
+@@||gdmf.apple.com^
+@@||gecko.zijieapi.com^
+@@||gsvip.dns1.top^
+@@||gxh.material.qq.com^
+@@||h.trace.qq.com^
+@@||h5.ele.me^
+@@||httpizza.ele.me^
+@@||icloud.com^
+@@||id6.me^
+@@||in.appcenter.ms^
+@@||inews.gtimg.com^
+@@||ios.rqd.qq.com^
+@@||is.snssdk.com^
+@@||jd.com^
+@@||log.mmstat.com^
+@@||ma.zijieapi.com^
+@@||mazu.m.qq.com^
+@@||meituan.net^
+@@||mesu.apple.com^
+@@||metok.sys.miui.com^
+@@||mssdk.volces.com^
+@@||mum.alibabachengdun.com^
+@@||nr-op.elemecdn.com^
+@@||nstool.netease.com^
+@@||oth.eve.mdt.qq.com^
+@@||oth.str.mdt.qq.com^
+@@||otheve.beacon.qq.com^
+@@||p3-novel.byteimg.com^
+@@||p3-novel.byteimg.com^$important
+@@||pdc.micloud.xiaomi.net^
+@@||pgdt.gtimg.cn^
+@@||pinduoduo.com^
+@@||play.googleapis.com^
+@@||polaris.zijieapi.com^
+@@||pull-flv-l11.douyincdn.com^
+@@||px.ucweb.com^
+@@||qq.com^
+@@||reading.snssdk.com^
+@@||res.wx.qq.com^
+@@||rmonitor.qq.com^
+@@||s3plus.meituan.net^
+@@||sdk.e.qq.com^
+@@||security.snssdk.com^
+@@||sg.bls.mdt.qq.com^
+@@||sjarvis.taobao.com^
+@@||snowflake.qq.com^
+@@||sofire.baidu.com^
+@@||sso.oceanengine.com^
+@@||static-res.qq.com^
+@@||staticsns.cdn.bcebos.com^
+@@||tdid.m.qq.com^
+@@||to.ele.me^
+@@||tobapplog.volceapplog.com^
+@@||toblog.volceapplog.com^
+@@||tp-pay.snssdk.com^
+@@||tpstelemetry.tencent.com^
+@@||tracking.miui.com^
+@@||tvax4.sinaimg.cn^
+@@||updates.cdn-apple.com^
+@@||utoken.umeng.com^
+@@||v.gdt.qq.com^
+@@||vcs.zijieapi.com^
+@@||whoami.akamai.net^
+@@||wx1.sinaimg.cn^
+@@||xp.apple.com^
+@@||yangkeduo.com^
+@@||yybadaccess.3g.qq.com^
+
+! 腾讯游戏资源更新放行
+@@||mdt.qq.com^
+@@||tcdnos.com^
+
+! 功能域放行（取自 lingeringsound/10007_auto Adaway 白名单，只摘 6 条真正影响功能的）
+! 该源 331 条中 289 条与本表重合，剩余多为广告域，整包导入会自毁拦截效果，故只取以下
+@@||dns.alidns.com^
+@@||httpdns.push.oppomobile.com^
+@@||api.g.micloud.xiaomi.net^
+@@||ecma.bdimg.com^
+@@||retcode.taobao.com^
+@@||lmlicenses.wip4.adobe.com^
+
+! UC 浏览器功能子域（替代原来的 @@||ucweb.com^ 整域放行）
+! 上游 46 条 ucweb 规则里，广告/追踪域继续拦，资源与安全域在这里点名放行
+! 注意：u3.ucweb.com 必须整域放行 —— 上游把它的 260 条子域全拦了，其中
+!       vs0~vs27.{bj2,gz2,bj2cm…}.u3.ucweb.com 共 228 条是视频 CDN 节点，
+!       拦了 UC 视频加载不出来；余下 32 条是上游批量生成的 *gtest 测试域。
+!       这里用白名单整域放行是"正确的过宽"，不拆。
+@@||u3.ucweb.com^
+@@||cms.ucweb.com^
+@@||client.video.ucweb.com^
+@@||kwurl.ucweb.com^
+@@||ucsec.ucweb.com^
+@@||ucsec1.ucweb.com^
+@@||uc9.ucweb.com^
+@@||bts-la.ucweb.com^
+@@||hk.napi.ucweb.com^
+@@||sea.napi.ucweb.com^
+@@||safe.ucweb.com^
+@@||wap3.ucweb.com^
+
+! wechat.com 整域放行（微信国际版）
+! 上游把 ||wechat.com^ 连同 u / support / newres / dns / mmhead.c2c 五条功能子域一起砍了，
+! 该域本身不承载广告，放行整域的代价远小于打死微信国际版
+@@||wechat.com^
+
+! 360 功能域：解除 ||360.cn^ 父域后，上游单独列的这几条子域会浮出水面
+! （此前一直被父域折叠隐藏），拦了会直接打死 360 的应用商店 / 加固 / 云服务
+@@||appstore.360.cn^
+@@||jiagu.360.cn^
+@@||mcloud.360.cn^
+
+! ========== 红果短剧 / 番茄小说 播放链路修复（2026-11-01 体检）==========
+! 上游白名单用 @@||v*.douyinvod.com^ 和 @@||*-novelapp.fqnovelvod.com^ 通配放行
+! 视频节点，但 DNS 层无法解析通配符，节点被上游黑名单拦截后无人兜底，
+! 被调度到这些节点的视频会加载失败。这里按上游意图逐条点名放行：
+@@||v3-cold-src1.douyinvod.com^
+@@||v5-gz-a.douyinvod.com^
+@@||v5-hl-e-hw.douyinvod.com^
+@@||v5-hl-f-hw.douyinvod.com^
+@@||v5-hl-g-hw.douyinvod.com^
+@@||v5-hl-h-bd.douyinvod.com^
+@@||v5-hl-h-hw.douyinvod.com^
+@@||v9-re1.douyinvod.com^
+@@||v95-bjb.douyinvod.com^
+@@||v95-zjb-a.douyinvod.com^
+@@||v95-zjb-b.douyinvod.com^
+@@||v96.douyinvod.com^
+@@||v6-novelapp.fqnovelvod.com^
+@@||v6-novelapp-nxyd.fqnovelvod.com^
+! 番茄 App 内 H5（签到 / 活动 / 书城页）静态资源，与已整域放行的 fqnovelpic.com 同类
+@@||lf-fe.fqnovelstatic.com^
+@@||lf3-reading.fqnovelstatic.com^
+! novelapp.fqnovelvod.com 根域同为视频 CDN 调度入口 —— 本地黑名单禁拦清单早已
+! 判定 ||fqnovelvod.com^ 整域拦截是"高危误拦"（拦了 App 白屏），根域与 vN 节点同性质
+@@||novelapp.fqnovelvod.com^
+
+! ========== 通配白名单甄别：整组通配里混着广告/埋点，只点名放行功能域 ==========
+! 上游 @@||*.gtimg.cn^（腾讯静态/开放平台）因含 $important 且被通配忽略，
+! 11 条子域暴露被拦；只放行 8 条确定的功能域，
+! tianshu-x / tianxuan（营销）与 vatplat 继续拦
+@@||cmshow.gtimg.cn^
+@@||discuz.gtimg.cn^
+@@||g.gtimg.cn^
+@@||iv6.gtimg.cn^
+@@||minigame.gtimg.cn^
+@@||open.gtimg.cn^
+@@||xj.gtimg.cn^
+@@||zplan.gtimg.cn^
+! 快手直播播放流（上游 *m.chenzhongtech.com 通配被忽略后暴露；随机子域 kph8gvfz 继续拦）
+@@||livev.m.chenzhongtech.com^
+! OPPO 下载 CDN（上游 *.heytapdownload.com 通配被忽略后暴露；mdp-usertrace 追踪域继续拦）
+@@||jits5.heytapdownload.com^
+
+! ========== 拼多多媒体 CDN 整域放行（2026-11-07 排查用户报"多处异常"）==========
+! 海哥源把 pddpic.com / pddugc.com 当广告域整族拦，实测 15 个子域全是媒体 CDN：
+!   img / commimg / static / mms-static → *.cdn.dnsv1.com（腾讯云 CDN）
+!   funimg        → funimg.pddpic.com.a.bdydns.com（CNAME 目标，上游单独列了一条拦截）
+!   liveplay / live-adapt / live04~12-adapt → txlivecdn.com + sched.l8-dk（直播调度）
+!   video2 / video3 / video3-2 / video4 / video4-4 → 天翼云 / 华为云 / gccdn 视频分片
+!   video-snapshot → 视频封面；cfg-2 → 播放器配置下发（华为云 CDN）
+!   pddugc.com    → img / video.pddugc.com 走 pddlego-dk 调度（评价晒图、UGC 视频）
+!   opencdnpddpic2.cdn.vsjwtcdn.com → A 记录与 funimg.pddpic.com 完全同 IP（备用接入域）
+!
+! 为什么必须整域放行而不是点名放行子域：DNS 层是后缀匹配，
+! address=/pddpic.com/0.0.0.0 与 DOMAIN-SUFFIX,pddpic.com 会吃掉全部子域，
+! allow.txt 里原有点名的 7 条子域白名单在 dnsmasq / smartdns / qx / surge / mihomo
+! 这些单文件格式里根本不生效（这些客户端不加载白名单文件）——用户那边就是
+! 图片白块、直播转圈、短视频打不开、评价晒图裂图同时出现。
+!
+! 整域放行的代价：上游将来若在此域新增广告子域会漏拦。该域为纯媒体 CDN，
+! 广告投放走 pinduoduo.com 侧，实测 15 个子域零广告，故按 u3.ucweb.com 先例
+! 判定为「正确的过宽」，不拆。
+@@||pddpic.com^
+@@||pddugc.com^
+@@||funimg.pddpic.com.a.bdydns.com^
+@@||opencdnpddpic2.cdn.vsjwtcdn.com^
+! pinduoduo.net 是官方移动端接入域：m.pinduoduo.net → gw-c-sht-isp.pinduoduo.com
+! （网关），根域 A 记录与 pinduoduo.com 同 IP。海哥源的 ||pinduoduo.*^ 会连它一起拦，
+! 在 exclude.txt 里已拆掉那条通配；这里再点名放行，防其他上游有同款写法。
+! 非官方 TLD 继续拦：pinduoduo.cn（22.cn 停放）、pinduoduo.org（afternic 待售）。
+@@||pinduoduo.net^
+!
+! ---------- 2026-11-07 关键功能域体检：三条整域/整站误拦 ----------
+! 平安集团主域被海哥源整域拦（||pingan.com^）。实测 bank.pingan.com 返回 200 正常
+! 银行页面（Server: loading，CDN 回源 pool-bank.pingan.com.cdngtm.com），
+! 拦掉等于平安银行 / 保险 / 好车主 / 口袋银行全线不可用。金融域没有「部分是广告」的
+! 判断余地，整域放行。
+@@||pingan.com^
+! 同花顺官网被海哥源精确拦（||www.10jqka.com.cn^）。实测 200，Server: Stargate，
+! 页面 CNAME 链 webcache.10jqka.com.cn → alydsyd.10jqka.com.cn，是券商标配行情站。
+! 只放行 www 这一条，站内其他子域（ad / log / tj 等）继续按上游拦截。
+@@||www.10jqka.com.cn^
+! 腾讯图片 CDN 被海哥源拦（||gchat.qpic.cn^）。gchat 是微信群聊图片与表情的图片宿主，
+! 实测 Server: NWSs（腾讯自研 web server，与 m.qpic.cn 同族）。
+! 拦掉表现为群聊图片全部裂图、表情发不出去。同族 m.qpic.cn / gchat.qpic.cn 在
+! 微信里属于纯媒体通道，无广告投放，故放行。
+@@||gchat.qpic.cn^
+
+! ============================================================
+! 手机厂商系统级域名放行（2026-11-14 接入 hagezi 厂商原生列表后体检发现）
+! ------------------------------------------------------------
+! 背景：hagezi 的 native.* 列表把「推送通道 / OTA 升级 / 时间同步」一并归为
+! tracker 拦掉。这三类在厂商设计里确实带遥测，但同时是系统功能本身：
+!   · 推送主接口被拦 → 该品牌手机所有 App 的推送全部收不到（不止广告推送）；
+!   · OTA / 固件升级被拦 → 系统更新卡在「检查更新」或下载中断；
+!   · 时间同步被拦 → 设备时间漂移，进而引发 HTTPS 证书校验失败、验证码失效。
+! 拦掉的代价是手机变砖式体验，而收益只是少几条厂商遥测，不值得。
+!
+! 处置口径：只放行「主接口 / 注册 / 升级 / 校时」这几类端点，
+! 厂商的广告推送、用户画像、统计上报（push-ads-cn / userprofile.push /
+! *-stsdk 等）继续拦，见下方的对照说明。
+! 依据：2026-11-14 双 DNS（223.5.5.5 / 119.29.29.29）实测 46 条候选，
+! 44 条存活并放行；ota.foreign.coloros.com、push.heytapmobile.com 已 NXDOMAIN，
+! 不予收录（留着只会白占白名单额度）。
+! ============================================================
+
+! ---------- 小米：账号登录（2026-11-15 用户反馈「小米账号登录不上」后定位）----------
+! 根因：hagezi native.xiaomi.txt 第 419 行 ||userid.xiaomi.com^ 把账号登录页当 tracker 拦了。
+! 实测 userid.xiaomi.com/pass/serviceLogin 返回 200（gzip HTML），路径结构与
+! account.xiaomi.com/pass/serviceLogin 完全一致 —— 这是小米账号登录域本身，不是埋点。
+! userid 是账号服务的另一入口（小米 ID / 一键登录 / 第三方授权都走它），
+! 被拦的症状正是「登录页转圈 / 一直提示密码错误 / 一键登录失败」。
+! i.xiaomi.com 同样返回 200 正常页面（账号个人中心短链），一并放行。
+! 注意：登录后若仍异常，下一顺位嫌疑是 secure.report.iss.xiaomi.com（安全上报，
+! 风控环境判定依赖它），目前保留拦截，待复现再定。
+@@||userid.xiaomi.com^
+@@||i.xiaomi.com^
+
+! ---------- 小米：推送主接口（MiPush，国内大量第三方 App 共用同一通道）----------
+@@||api.xmpush.xiaomi.com^
+@@||api.xmpush.global.xiaomi.com^
+@@||vip-api.xmpush.xiaomi.com^
+@@||vip-api.xmpush.global.xiaomi.com^
+@@||fr-api.xmpush.global.xiaomi.com^
+@@||ru-api.xmpush.global.xiaomi.com^
+@@||sgp-api.xmpush.global.xiaomi.com^
+@@||fr-register.xmpush.global.xiaomi.com^
+@@||ru-register.xmpush.global.xiaomi.com^
+! 继续拦（遥测/回执/测试环境）：callback / emq / console.admin / test.admin / sandbox /
+!   idmb-* / *.feedback.xmpush.* —— 少这几个不影响推送到达
+
+! ---------- 小米：电视端 OTA（pandora = 小米电视 / 盒子系统服务）----------
+@@||upgrade.pandora.xiaomi.com^
+@@||3rdupgrade.pandora.xiaomi.com^
+! 继续拦：pandora 下的 gstat / shop / mob / tvboss / box 等广告与埋点子域
+
+! ---------- OPPO / realme：OTA 升级 ----------
+@@||cota-service-sg.allawnos.com^
+@@||icota-service-in.allawnos.com^
+@@||icota-service-eu.allawnos.com^
+@@||icota-eu.coloros.com^
+
+! ---------- OPPO / realme：推送主通道 ----------
+@@||dcintl.push.heytapmobi.com^
+@@||device-ups.push.heytapmobi.com^
+@@||id.push.heytapmobi.com^
+@@||file-intl-push.heytapdl.com^
+! 继续拦：push-ads-cn.heytapmobi.com（广告推送专用）、userprofile.push.heytapmobi.com（画像）
+
+! ---------- vivo / iQOO：OTA 与固件升级 ----------
+@@||asia-cota.vivoglobal.com^
+@@||co-cota.vivoglobal.com^
+@@||eu-cota.vivoglobal.com^
+@@||in-cota.vivoglobal.com^
+@@||kz-cota.vivoglobal.com^
+@@||mx-cota.vivoglobal.com^
+@@||ru-cota.vivoglobal.com^
+@@||tr-cota.vivoglobal.com^
+@@||asia-st-exappupgrade.vivoglobal.com^
+@@||cname-asia-st-exappupgrade.vivoglobal.com^
+@@||kz-st-exappupgrade.vivoglobal.com^
+@@||ru-st-exappupgrade.vivoglobal.com^
+@@||kz-st-sysupgrade.vivoglobal.com^
+@@||tr-st-sysupgrade.vivoglobal.com^
+@@||tr-sysupgrade-api.vivoglobal.com^
+
+! ---------- vivo / iQOO：时间同步（拦了会时间漂移 → 证书校验失败）----------
+@@||asia-timesync.vivoglobal.com^
+@@||co-timesync.vivoglobal.com^
+@@||eu-timesync.vivoglobal.com^
+@@||in-timesync.vivoglobal.com^
+@@||kz-timesync.vivoglobal.com^
+@@||mx-timesync.vivoglobal.com^
+@@||ru-timesync.vivoglobal.com^
+@@||tr-timesync.vivoglobal.com^
+@@||uk-timesync.vivoglobal.com^
+@@||zasc-timesync.vivoglobal.com^
+! 继续拦：*-vpushonrt-stsdk / *-vpushort-stsdk（vivo 推送统计 SDK，不影响送达）
+
+! ---------- 汽水音乐（com.luna.music）主 API ----------
+! 上游「个人合并规则」只放行了 lf-luna / lf-luna-release / www，
+! 真正承载播放与登录的 api / api3 没人护：一旦有源按 qishui.com 主域下发，
+! 整个 App 白屏（连歌都放不出来）。本地点名放行，广告侧交给模块N 拦上报域。
+@@||api.qishui.com^
+@@||api3.qishui.com^
+
+! ---------- 应用市场 / 查找设备（hagezi 七列表体检遗留项，2026-11-14）----------
+! native.huawei 把「应用市场连接网关」、native.xiaomi 把「查找设备」接口
+! 一并当 tracker 拦了。拦掉分别表现为：应用市场登录/下载失败、查找设备打不开。
+! 商店的统计、推荐、画像子域继续拦（只在 hagezi 分区里，不在此放行）。
+@@||connect-drru.hispace.dbankcloud.cn^
+@@||connect-drru.hispace.dbankcloud.ru^
+@@||findapi.micloud.xiaomi.net^
+
+! ============================================================
+! 海哥规则配套放行单精选（2026-11-14 复核 2771936993/HG · hg2.txt）
+! ------------------------------------------------------------
+! 背景：hg1.txt 是「故意拦得激进」的拦截单，作者配了 hg2.txt 做放行补偿，
+! 但 ADS 只接了拦截单、没接放行单，于是海哥认为该放行的那部分被原样拦掉。
+! 全量 hg2 有 322 条可解析规则，其中 241 条 ADS 白名单没有，60 条仍处于被拦状态。
+! 这里只挑「拦了会真坏功能」的 20 条；另外 40 条是遥测/广告 SDK 与本地模块主动拦截项，继续拦：
+!   api2.e.kuaishou.com（快手联盟广告 API）、tnc3-alisc1/bjlgy.zijieapi.com（广告调度）、
+!   applog.uc.cn、othstr.beacon.qq.com、ads.privacy.qq.com、h-adashx.ut.ele.me、
+!   umeng / cnzz / wrating 系、srtb.msn.com、contile.services.mozilla.com、
+!   telemetry.mozilla.org、collector.githubapp.com、cc-api-data.adobe.io、
+!   sentry.kuaishou.com、*-ssl.xunlei.com、ynuf.aliapp.org 等。
+! 依据：2026-11-14 双 DNS（223.5.5.5 / 119.29.29.29）实测 21 条全部解析成功；
+! open.snssdk.com 虽存活，但属本地模块H「埋点/归因上报」主动拦截项（白名单盖不住
+! 本地规则，写了也是空转），故不收录，保持拦截。
+! ============================================================
+
+! ---------- 快手：推送 / 视频拉流 / API / 极速版金币 ----------
+! 5460 规则整域拦了 ksapisrv.com，快手主体接口因此受影响。
+@@||ks.push.yximgs.com^
+@@||ws-p2p.pull.yximgs.com^
+@@||miniapi.ksapisrv.com^
+@@||log-sdk.ksapisrv.com^
+
+! ---------- 字节：头条 API 集群 / 站长平台 / 开放平台授权 ----------
+@@||api5-normal-lq.toutiaoapi.com^
+@@||zhanzhang.toutiao.com^
+
+! ---------- 推送通道：百度推送 / 极光 Push / 花生壳内网穿透 ----------
+@@||sa.tuisong.baidu.com^
+@@||api4.tuisong.baidu.com^
+@@||smartop-sdkapi.jiguang.cn^
+@@||hsk-api.oray.com^
+@@||hsk-api-v2.oray.com^
+
+! ---------- B 站：小程序 / 游戏登录与资源 ----------
+@@||miniapp.bilibili.com^
+@@||passport.biligame.com^
+@@||uosdk.biligame.com^
+@@||game-infoc.biligame.com^
+
+! ---------- 地图 / CDN 调度 / 系统 H5 / 下载加速 ----------
+@@||restsdk.amap.com^
+@@||h5.vivo.com.cn^
+@@||allcdn.china.qiniu.qnydns.com^
+@@||api-e189.21cn.com^
+@@||hub5emu.sandai.net^
+
+! ---------- 快手：登录 / 私信图片 / 图片 CDN ----------
+! 2026-11-14 体检发现：5460（酷安广告规则）把这三个域整条拦下，双 DNS
+! （223.5.5.5 / 119.29.29.29）实测全部返回 OK，均非死域。症状是
+! 「快手登录转圈」「私信里的图片裂图」，不是少看一条广告。
+! 父域 kuaishou.com 本身未被拦，因此无需登记 split-parents.txt，点名放行即可。
+! 快手联盟广告侧另有 ||ad.s.kuaishou.com^ / ||e.kuaishou.com^ 在拦，不受影响。
+@@||passport.kuaishou.com^
+@@||sixinpic.kuaishou.com^
+@@||img-w.kuaishou.com^
+
+! ---------- 钉钉：极速打卡失效（2026-12-09 用户实测报障）----------
+! 上游追踪源把 resolver.dingtalk.com 当成 analytics 域收录（它夹在
+! analytics.dinant.be 与 sgtm.dinsko.no 之间，属源站误判）。
+! 该域是钉钉客户端的 DNS 解析/网络探测入口：被黑洞后客户端判定"网络异常"，
+! 而极速打卡的前置条件正是网络状态正常 —— 表现为打卡按钮不触发。
+! 钉钉其余功能域（attend / oapi / api / h5 / login / im / wss / lv / tms）
+! 本来就全部放行，所以只补这一条，不做整域放行。
+@@||resolver.dingtalk.com^
+
+! ---------- 抖音：搜索 / 评论区"网络出错"，多刷新才正常（2026-12-09 用户实测报障）----------
+! 成因不是网络抖动，是「确定性误拦 + 客户端重试兜底」：
+!   抖音每个功能都有多套备用域名（*-hl / *-lf / *-lq / 3 号 5 号集群），
+!   首次请求命中被拦的那个就失败，重试换到未拦的备用域才成功 —— 所以刷几次就好。
+! 白名单此前只点了个别子域（bsync3-normal、gecko 平级域），同族新集群全漏，
+! 上游每次扩集群就会产生新的漏网，属于系统性漏补。
+! 三个族的实际职能：
+!   gecko  = 热更新资源包 / 配置下发（拦了搜索页拉不到配置，白屏或功能缺失）
+!   bsync  = 客户端数据同步（拦了列表、评论不刷新）
+!   imapi  = IM / 评论接口（拦了评论区直接加载失败）
+! 被拦收益为零（只省几百字节配置请求），代价是整个功能异常。
+! 广告与埋点侧（ads*-normal / tnc* / mssdk* / polaris* / log / mon）保持拦截，不受影响。
+! gecko 族（8）
+@@||gecko3.zijieapi.com^
+@@||gecko3-hl.zijieapi.com^
+@@||gecko3-lf.zijieapi.com^
+@@||gecko3-lq.zijieapi.com^
+@@||gecko5.zijieapi.com^
+@@||gecko5-hl.zijieapi.com^
+@@||gecko5-lf.zijieapi.com^
+@@||gecko5-lq.zijieapi.com^
+! bsync 族（7；bsync3-normal 此前已在名单内，这次补齐变体）
+@@||bsync3-normal-hl.zijieapi.com^
+@@||bsync3-normal-lf.zijieapi.com^
+@@||bsync3-normal-lq.zijieapi.com^
+@@||bsync5-normal.zijieapi.com^
+@@||bsync5-normal-hl.zijieapi.com^
+@@||bsync5-normal-lf.zijieapi.com^
+@@||bsync5-normal-lq.zijieapi.com^
+! imapi（评论/IM）
+@@||imapi5-oth-lq.zijieapi.com^
+! 同批审计出的同形状缺口：族级职能域被整族拦，而白名单只覆盖了族根域名
+! ma = 客户端指标上报通道（非广告，已有 ma.zijieapi.com 在名单内）
+@@||ma3-normal-lf.zijieapi.com^
+@@||ma5-normal-lq.zijieapi.com^
+! saveu = 用户数据保存（已有 saveu.zijieapi.com 在名单内）
+@@||saveu5-normal-lf.zijieapi.com^
+@@||saveu5-normal-lq.zijieapi.com^
+! minigame = 抖音小游戏运行时（已有 minigame.zijieapi.com 在名单内）
+@@||minigame3-normal.zijieapi.com^
+@@||minigame3-normal-hl.zijieapi.com^
+@@||minigame3-normal-lf.zijieapi.com^
+@@||minigame3-normal-lq.zijieapi.com^
+@@||minigame5-normal.zijieapi.com^
+@@||minigame5-normal-hl.zijieapi.com^
+@@||minigame5-normal-lf.zijieapi.com^
+@@||minigame5-normal-lq.zijieapi.com^
+! jsb = JSSDK 桥接（H5 与客户端通信，拦了站内 H5 页面按钮全失效）
+@@||jsb.zijieapi.com^
+! 本地生活开放接口 / 用户反馈提交
+@@||life-service-open.zijieapi.com^
+@@||feedback-c.zijieapi.com^

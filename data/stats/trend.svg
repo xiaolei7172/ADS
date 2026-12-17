@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-label="规则量趋势图">
+<text x="64" y="18" font-family="sans-serif" font-size="14" fill="#7d8590">📊 规则量趋势（最近 47 次更新）</text>
+<rect x="546" y="8" width="14" height="4" rx="2" fill="#3fb950"/>
+<text x="566" y="14" font-family="sans-serif" font-size="12" fill="#7d8590">拦截规则</text>
+<rect x="636" y="8" width="14" height="4" rx="2" fill="#58a6ff"/>
+<text x="656" y="14" font-family="sans-serif" font-size="12" fill="#7d8590">DNS 域名</text>
+<line x1="64" y1="238.0" x2="736" y2="238.0" stroke="rgba(125,134,150,0.25)" stroke-width="1"/>
+<text x="56" y="242.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7d8590">210k</text>
+<line x1="64" y1="185.5" x2="736" y2="185.5" stroke="rgba(125,134,150,0.25)" stroke-width="1"/>
+<text x="56" y="189.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7d8590">286k</text>
+<line x1="64" y1="133.0" x2="736" y2="133.0" stroke="rgba(125,134,150,0.25)" stroke-width="1"/>
+<text x="56" y="137.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7d8590">363k</text>
+<line x1="64" y1="80.5" x2="736" y2="80.5" stroke="rgba(125,134,150,0.25)" stroke-width="1"/>
+<text x="56" y="84.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7d8590">439k</text>
+<line x1="64" y1="28.0" x2="736" y2="28.0" stroke="rgba(125,134,150,0.25)" stroke-width="1"/>
+<text x="56" y="32.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7d8590">515k</text>
+<polyline fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="64.0,191.8 78.6,199.6 93.2,203.0 107.8,194.4 122.4,194.2 137.0,193.0 151.7,192.9 166.3,192.7 180.9,191.8 195.5,209.3 210.1,209.1 224.7,210.5 239.3,209.1 253.9,204.9 268.5,204.6 283.1,203.3 297.7,203.1 312.3,199.2 327.0,200.0 341.6,199.5 356.2,199.3 370.8,197.9 385.4,197.7 400.0,197.5 414.6,197.5 429.2,195.0 443.8,194.4 458.4,195.0 473.0,194.6 487.7,194.2 502.3,193.9 516.9,192.7 531.5,192.4 546.1,192.2 560.7,191.9 575.3,48.1 589.9,49.7 604.5,48.9 619.1,48.6 633.7,100.5 648.3,100.2 663.0,192.3 677.6,189.6 692.2,188.7 706.8,188.6 721.4,188.0 736.0,187.7"/>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="64.0,213.5 78.6,219.4 93.2,222.9 107.8,215.8 122.4,215.6 137.0,214.5 151.7,214.3 166.3,214.2 180.9,213.2 195.5,227.7 210.1,227.6 224.7,228.8 239.3,227.4 253.9,223.3 268.5,223.0 283.1,221.8 297.7,221.6 312.3,217.9 327.0,218.7 341.6,218.2 356.2,218.0 370.8,216.7 385.4,216.4 400.0,216.2 414.6,216.2 429.2,213.7 443.8,213.3 458.4,213.9 473.0,213.4 487.7,213.1 502.3,212.8 516.9,211.2 531.5,210.9 546.1,210.6 560.7,210.4 575.3,78.1 589.9,76.0 604.5,75.1 619.1,75.6 633.7,121.7 648.3,121.5 663.0,211.3 677.6,208.7 692.2,207.9 706.8,207.7 721.4,207.3 736.0,206.9"/>
+<circle cx="736.0" cy="187.7" r="3.5" fill="#3fb950"/>
+<text x="730.0" y="179.7" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#3fb950">283,239</text>
+<circle cx="736.0" cy="206.9" r="3.5" fill="#58a6ff"/>
+<text x="730.0" y="198.9" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#58a6ff">255,305</text>
+<text x="64.0" y="268" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#7d8590">2026-10-27</text>
+<text x="400.0" y="268" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#7d8590">2026-11-22</text>
+<text x="736.0" y="268" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#7d8590">2026-12-19</text>
+</svg>
